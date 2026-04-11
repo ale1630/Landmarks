@@ -8,19 +8,27 @@
 
 import SwiftUI
 
-
 struct CategoryHome: View {
     @Environment(ModelData.self) var modelData
     @State private var showingProfile = false
     
-    
     var body: some View {
         NavigationSplitView {
             List {
-                PageView(pages: modelData.features.map { FeatureCard(landmark: $0) })
-                    .listRowInsets(EdgeInsets())
+                // 1. Controllo di sicurezza per Firebase
+                if modelData.features.isEmpty {
+                    // Mostra la rotellina finché l'array è vuoto
+                    ProgressView("Caricamento da Firebase...")
+                        .frame(maxWidth: .infinity, minHeight: 200)
+                        .listRowInsets(EdgeInsets())
+                } else {
+                    // Quando i dati arrivano, mostra il PageView
+                    PageView(pages: modelData.features.map { FeatureCard(landmark: $0) })
+                        .aspectRatio(3 / 2, contentMode: .fit)
+                        .listRowInsets(EdgeInsets())
+                }
                 
-                
+                // Le categorie sotto (se non ci sono ancora dati, semplicemente non mostrerà nulla)
                 ForEach(modelData.categories.keys.sorted(), id: \.self) { key in
                     CategoryRow(categoryName: key, items: modelData.categories[key]!)
                 }
@@ -44,7 +52,6 @@ struct CategoryHome: View {
         }
     }
 }
-
 
 #Preview {
     CategoryHome()

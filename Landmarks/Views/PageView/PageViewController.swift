@@ -33,9 +33,21 @@ struct PageViewController<Page: View>: UIViewControllerRepresentable {
     
     
     func updateUIViewController(_ pageViewController: UIPageViewController, context: Context) {
-        pageViewController.setViewControllers(
-            [context.coordinator.controllers[currentPage]], direction: .forward, animated: true)
-    }
+            
+            // 1. Quando arrivano i dati da Firebase, ricrea i controller delle pagine
+            if context.coordinator.controllers.count != pages.count {
+                context.coordinator.controllers = pages.map { UIHostingController(rootView: $0) }
+            }
+            
+            // 2. Controllo di sicurezza: se la lista è vuota o l'indice è fuori limite, fermati qui
+            guard !context.coordinator.controllers.isEmpty, currentPage < context.coordinator.controllers.count else {
+                return
+            }
+            
+            // 3. Tutto ok, mostra la pagina
+            pageViewController.setViewControllers(
+                [context.coordinator.controllers[currentPage]], direction: .forward, animated: true)
+        }
     
     
     class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {

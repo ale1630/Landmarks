@@ -1,10 +1,3 @@
-/*
- See the LICENSE.txt file for this sample’s licensing information.
- 
- Abstract:
- The top-level definition of the Landmarks app.
- */
-
 import SwiftUI
 import FirebaseCore
 
@@ -25,6 +18,14 @@ struct LandmarksApp: App {
         WindowGroup {
             ContentView()
                 .environment(modelData)
+                // Aggiungi questo blocco .task qui!
+                .task {
+                    // Ora Firebase è acceso, possiamo scaricare i dati in sicurezza
+                    modelData.fetchLandmarks()
+                    
+                    // SCOMMENTA LA RIGA SOTTO SOLO AL PRIMO AVVIO PER CARICARE I DATI, POI RICOMMENTALA
+                    //modelData.uploadJSONToFirestore()
+                }
         }
     }
 }
