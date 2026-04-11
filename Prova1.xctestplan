@@ -1,0 +1,29 @@
+{
+  "configurations" : [
+    {
+      "id" : "FB259463-386A-41F9-A919-965AFC44607F",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    },
+    {
+      "id" : "B11D460A-D8C5-4350-83A1-231FAE08DBFB",
+      "name" : "Configuration 2",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "distributor" : "com.apple.TestFlight",
+    "language" : "en",
+    "region" : "IT",
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+
+  ],
+  "version" : 1
+}
