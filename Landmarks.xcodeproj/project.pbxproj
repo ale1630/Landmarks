@@ -3,16 +3,19 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		715F40FC2BC57C7E0098258D /* HikeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715F40FB2BC57C7E0098258D /* HikeBadge.swift */; };
+		717ED4302F8AC9FB00347A45 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */; };
 		718084652BA4376200EC3C9F /* HexagonParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718084642BA4376200EC3C9F /* HexagonParameters.swift */; };
 		718084672BA439F700EC3C9F /* BadgeBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718084662BA439F700EC3C9F /* BadgeBackground.swift */; };
 		718084692BA4491700EC3C9F /* BadgeSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718084682BA4491700EC3C9F /* BadgeSymbol.swift */; };
 		7180846B2BA457E600EC3C9F /* RotateBadgeSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7180846A2BA457E600EC3C9F /* RotateBadgeSymbol.swift */; };
 		7180846D2BA459FC00EC3C9F /* Badge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7180846C2BA459FC00EC3C9F /* Badge.swift */; };
+		71967C452F8ACF2D00B2150E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C442F8ACF2D00B2150E /* FirebaseCore */; };
+		71967C472F8ACF2D00B2150E /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C462F8ACF2D00B2150E /* FirebaseFirestore */; };
 		71C6008E2BA4832100D49519 /* Hike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6008D2BA4832100D49519 /* Hike.swift */; };
 		71C6009A2BA49FEF00D49519 /* CategoryHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600992BA49FEF00D49519 /* CategoryHome.swift */; };
 		71C6009C2BA4A4D100D49519 /* CategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009B2BA4A4D100D49519 /* CategoryRow.swift */; };
@@ -54,6 +57,7 @@
 		7104694E2DCE0E19006C5754 /* Prova1.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Prova1.xctestplan; sourceTree = "<group>"; };
 		710469532DCE0F36006C5754 /* LandmarksUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LandmarksUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		715F40FB2BC57C7E0098258D /* HikeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HikeBadge.swift; sourceTree = "<group>"; };
+		717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		718084632BA4353400EC3C9F /* Landmarks.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Landmarks.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		718084642BA4376200EC3C9F /* HexagonParameters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HexagonParameters.swift; sourceTree = "<group>"; };
 		718084662BA439F700EC3C9F /* BadgeBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeBackground.swift; sourceTree = "<group>"; };
@@ -105,6 +109,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				71967C452F8ACF2D00B2150E /* FirebaseCore in Frameworks */,
+				71967C472F8ACF2D00B2150E /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -161,6 +167,7 @@
 				710469542DCE0F36006C5754 /* LandmarksUITests */,
 				71E9ABE32C4106E50058E497 /* Frameworks */,
 				710469532DCE0F36006C5754 /* LandmarksUITests.xctest */,
+				717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -282,6 +289,8 @@
 			);
 			name = Landmarks;
 			packageProductDependencies = (
+				71967C442F8ACF2D00B2150E /* FirebaseCore */,
+				71967C462F8ACF2D00B2150E /* FirebaseFirestore */,
 			);
 			productName = Landmarks;
 			productReference = 718084632BA4353400EC3C9F /* Landmarks.app */;
@@ -295,7 +304,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 1630;
-				LastUpgradeCheck = 1540;
+				LastUpgradeCheck = 2640;
 				ORGANIZATIONNAME = Apple;
 				TargetAttributes = {
 					710469522DCE0F36006C5754 = {
@@ -317,7 +326,7 @@
 			);
 			mainGroup = C20D77E124B665D7002E7AEA;
 			packageReferences = (
-				71F0CEB62BBD91DD008D7942 /* XCLocalSwiftPackageReference "../../Documents/XCodeTemp/SQLite.swift-master" */,
+				71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = C20D77E124B665D7002E7AEA;
 			projectDirPath = "";
@@ -342,6 +351,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C20D77F524B665D8002E7AEA /* Preview Assets.xcassets in Resources */,
+				717ED4302F8AC9FB00347A45 /* GoogleService-Info.plist in Resources */,
 				C20D77F224B665D8002E7AEA /* Assets.xcassets in Resources */,
 				C20D780724B685AC002E7AEA /* landmarkData.json in Resources */,
 			);
@@ -410,7 +420,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 48H2P54C5M;
+				DEAD_CODE_STRIPPING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
@@ -437,7 +447,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 48H2P54C5M;
+				DEAD_CODE_STRIPPING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
@@ -491,6 +501,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 48H2P54C5M;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -513,6 +524,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -553,6 +565,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 48H2P54C5M;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -568,6 +581,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
@@ -582,7 +596,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Landmarks/Preview Content\"";
-				DEVELOPMENT_TEAM = 48H2P54C5M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -590,7 +603,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -612,7 +625,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Landmarks/Preview Content\"";
-				DEVELOPMENT_TEAM = 48H2P54C5M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -620,7 +632,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -666,12 +678,29 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		71F0CEB62BBD91DD008D7942 /* XCLocalSwiftPackageReference "../../Documents/XCodeTemp/SQLite.swift-master" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../Documents/XCodeTemp/SQLite.swift-master";
+/* Begin XCRemoteSwiftPackageReference section */
+		71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.12.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		71967C442F8ACF2D00B2150E /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		71967C462F8ACF2D00B2150E /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C20D77E224B665D7002E7AEA /* Project object */;
 }
