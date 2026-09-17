@@ -43,6 +43,16 @@ struct Landmark: Hashable, Codable, Identifiable {
             longitude: coordinates.longitude)
     }
     
+    /// Gradi e primi come nella legenda di un atlante: "45°28′ N  9°11′ E".
+    var coordinateLabel: String {
+        func dms(_ value: Double, _ positive: String, _ negative: String) -> String {
+            let degrees = Int(abs(value))
+            let minutes = Int((abs(value) - Double(degrees)) * 60)
+            return "\(degrees)°\(String(format: "%02d", minutes))′ \(value >= 0 ? positive : negative)"
+        }
+        return "\(dms(coordinates.latitude, "N", "S"))  \(dms(coordinates.longitude, "E", "O"))"
+    }
+
     struct Coordinates: Hashable, Codable {
         var latitude: Double
         var longitude: Double

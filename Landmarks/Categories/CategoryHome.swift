@@ -16,7 +16,7 @@ struct CategoryHome: View {
         NavigationSplitView {
             List {
                 if modelData.isLoading {
-                    ProgressView("Caricamento da Firebase...")
+                    ProgressView("Caricamento dei luoghi…")
                         .tint(.accentColor)
                         .foregroundStyle(.inkMuted)
                         .frame(maxWidth: .infinity, minHeight: 200)
@@ -24,16 +24,15 @@ struct CategoryHome: View {
                         .listRowBackground(Color.paper)
                 } else if modelData.landmarks.isEmpty {
                     ContentUnavailableView(
-                        "Nessun dato disponibile",
-                        systemImage: "map.fill",
-                        description: Text("Riprova tra qualche istante")
+                        "Nessun luogo da mostrare",
+                        systemImage: "map",
+                        description: Text("Controlla la connessione e riprova")
                     )
                     .frame(maxWidth: .infinity, minHeight: 200)
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.paper)
                 } else {
                     PageView(pages: modelData.features.map { FeatureCard(landmark: $0) })
-                        .aspectRatio(3 / 2, contentMode: .fit)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.paper)
 
@@ -48,13 +47,21 @@ struct CategoryHome: View {
             .scrollContentBackground(.hidden)
             .background(Color.paper)
             .navigationTitle("In Primo Piano")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                Button {
-                    showingProfile.toggle()
-                } label: {
-                    Label("Profilo Utente", systemImage: "person.crop.circle")
+                ToolbarItem(placement: .principal) {
+                    Text("In Primo Piano")
+                        .font(.atlas(17))
+                        .foregroundStyle(.ink)
                 }
-                .tint(.ink)
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showingProfile.toggle()
+                    } label: {
+                        Label("Profilo Utente", systemImage: "person.crop.circle")
+                    }
+                    .tint(.ink)
+                }
             }
             .sheet(isPresented: $showingProfile) {
                 ProfileHost()

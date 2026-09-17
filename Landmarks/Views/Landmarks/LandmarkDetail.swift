@@ -19,7 +19,7 @@ struct LandmarkDetail: View {
         @Bindable var modelData = modelData
         
         ScrollView {
-            MapView(coordinate: landmark.locationCoordinate)
+            MapView(coordinate: landmark.locationCoordinate, title: landmark.name)
                 .frame(height: 300)
             
             CircleImage(image: landmark.image)
@@ -42,6 +42,15 @@ struct LandmarkDetail: View {
                 .font(.subheadline)
                 .foregroundStyle(.inkMuted)
 
+                HStack {
+                    Text(landmark.category.rawValue)
+                    Spacer()
+                    Text(landmark.coordinateLabel)
+                        .monospacedDigit()
+                }
+                .font(.caption)
+                .foregroundStyle(.inkMuted)
+
                 HairlineRule()
 
                 Text("Informazioni su \(landmark.name)")
@@ -57,6 +66,13 @@ struct LandmarkDetail: View {
         .background(Color.paper)
         .navigationTitle(landmark.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text(landmark.name)
+                    .font(.atlas(17))
+                    .foregroundStyle(.ink)
+            }
+        }
         .onChange(of: modelData.landmarks[landmarkIndex].isFavorite) { _, newValue in
             modelData.updateFavorite(id: landmark.id, isFavorite: newValue)
         }

@@ -14,13 +14,12 @@ struct PageView<Page: View>: View {
     
     
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
+        VStack(spacing: 0) {
             PageViewController(pages: pages, currentPage: $currentPage)
+                .aspectRatio(3 / 2, contentMode: .fit)
             PageControl(numberOfPages: pages.count, currentPage: $currentPage)
-                .frame(width: CGFloat(pages.count * 18))
-                .padding(.trailing)
+                .frame(height: 28)
         }
-        .aspectRatio(3 / 2, contentMode: .fit)
     }
 }
 

@@ -22,7 +22,7 @@ struct ContentView: View {
         TabView(selection: $selection) {
             CategoryHome()
                 .tabItem {
-                    Label("SlideShow", systemImage: "star")
+                    Label("In Primo Piano", systemImage: "map")
                 }
                 .tag(Tab.featured)
             

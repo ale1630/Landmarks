@@ -44,6 +44,14 @@ struct LandmarkList: View {
             .background(Color.paper)
             .animation(.default, value: filteredLandmarks)
             .navigationTitle("Punti di Interesse")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Punti di Interesse")
+                        .font(.atlas(17))
+                        .foregroundStyle(.ink)
+                }
+            }
         } detail: {
             Text("Seleziona un punto di interesse")
                 .font(.atlas(17))

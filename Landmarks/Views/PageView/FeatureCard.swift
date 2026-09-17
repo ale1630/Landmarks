@@ -11,44 +11,43 @@ import SwiftUI
 
 struct FeatureCard: View {
     var landmark: Landmark
-    
-    
+
+
     var body: some View {
         landmark.featureImage?
             .resizable()
-            .overlay {
-                TextOverlay(landmark: landmark)
+            .overlay(alignment: .bottom) {
+                PlateCaption(landmark: landmark)
             }
             .hairlineBorder(cornerRadius: 0)
     }
 }
 
 
-struct TextOverlay: View {
+/// Didascalia su carta appoggiata al bordo inferiore della foto,
+/// come l'etichetta di una tavola d'atlante.
+struct PlateCaption: View {
     var landmark: Landmark
-    
-    
-    var gradient: LinearGradient {
-        .linearGradient(
-            Gradient(colors: [.black.opacity(0.7), .black.opacity(0)]),
-            startPoint: .bottom,
-            endPoint: .center)
-    }
-
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            gradient
+        HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(landmark.name)
-                    .font(.atlas(24))
+                    .font(.atlas(22))
+                    .foregroundStyle(.ink)
                 Text(landmark.park)
                     .font(.subheadline)
-                    .opacity(0.85)
+                    .foregroundStyle(.inkMuted)
             }
-            .padding()
+            Spacer(minLength: 12)
+            Text(landmark.coordinateLabel)
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.inkMuted)
         }
-        .foregroundStyle(.white)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Color.paper)
+        .overlay(alignment: .top) { HairlineRule() }
     }
 }
 

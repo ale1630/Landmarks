@@ -10,9 +10,13 @@ import MapKit
 
 struct MapView: View {
     var coordinate: CLLocationCoordinate2D
-    
+    var title: String = ""
+
     var body: some View {
-        Map(position: .constant(.region(region)))
+        Map(position: .constant(.region(region))) {
+            Marker(title, coordinate: coordinate)
+                .tint(Color.accentColor)
+        }
     }
     
     private var region: MKCoordinateRegion {

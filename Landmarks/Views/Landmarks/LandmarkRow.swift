@@ -18,9 +18,14 @@ struct LandmarkRow: View {
                 .frame(width: 44, height: 44)
                 .clipShape(Circle())
 
-            Text(landmark.name)
-                .font(.atlas(17))
-                .foregroundStyle(.ink)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(landmark.name)
+                    .font(.atlas(17))
+                    .foregroundStyle(.ink)
+                Text(landmark.state)
+                    .font(.caption)
+                    .foregroundStyle(.inkMuted)
+            }
 
             Spacer()
 
