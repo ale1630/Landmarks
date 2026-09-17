@@ -21,25 +21,33 @@ struct LandmarkList: View {
         NavigationSplitView {
             List {
                 Toggle(isOn: $showFavoritesOnly) {
-                    HStack {
-                        Image(systemName: "star.fill").foregroundColor(.yellow)
+                    HStack(spacing: 8) {
+                        Image(systemName: "star.fill").foregroundStyle(Color.accentColor)
                         Text("Preferiti")
+                            .foregroundStyle(.ink)
                     }
-                    //Text("Preferiti")
                 }
-                
+                .listRowBackground(Color.paper)
+
                 ForEach(filteredLandmarks) { landmark in
                     NavigationLink {
                         LandmarkDetail(landmark: landmark)
                     } label: {
                         LandmarkRow(landmark: landmark)
                     }
+                    .listRowBackground(Color.paper)
                 }
             }
+            .listStyle(.plain)
+            .listRowSeparatorTint(.hairline)
+            .scrollContentBackground(.hidden)
+            .background(Color.paper)
             .animation(.default, value: filteredLandmarks)
             .navigationTitle("Punti di Interesse")
         } detail: {
-            Text("Selezione un punto di interesse")
+            Text("Seleziona un punto di interesse")
+                .font(.atlas(17))
+                .foregroundStyle(.inkMuted)
         }
     }
 }

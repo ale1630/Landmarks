@@ -33,6 +33,9 @@ struct ContentView: View {
                 }
                 .tag(Tab.list)
         }
+        .tint(.accentColor)
+        .toolbarBackground(Color.paper, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
     }
 }
 

@@ -19,6 +19,7 @@ struct FeatureCard: View {
             .overlay {
                 TextOverlay(landmark: landmark)
             }
+            .hairlineBorder(cornerRadius: 0)
     }
 }
 
@@ -29,20 +30,21 @@ struct TextOverlay: View {
     
     var gradient: LinearGradient {
         .linearGradient(
-            Gradient(colors: [.black.opacity(0.6), .black.opacity(0)]),
+            Gradient(colors: [.black.opacity(0.7), .black.opacity(0)]),
             startPoint: .bottom,
             endPoint: .center)
     }
-    
-    
+
+
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             gradient
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(landmark.name)
-                    .font(.title)
-                    .bold()
+                    .font(.atlas(24))
                 Text(landmark.park)
+                    .font(.subheadline)
+                    .opacity(0.85)
             }
             .padding()
         }

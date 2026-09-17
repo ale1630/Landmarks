@@ -26,31 +26,51 @@ struct LandmarkDetail: View {
                 .offset(y: -130)
                 .padding(.bottom, -130)
             
-            VStack(alignment: .leading) {
-                HStack {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .firstTextBaseline) {
                     Text(landmark.name)
-                        .font(.title)
+                        .font(.atlas(30))
+                        .foregroundStyle(.ink)
                     FavoriteButton(isSet: $modelData.landmarks[landmarkIndex].isFavorite)
                 }
-                
+
                 HStack {
                     Text(landmark.park)
                     Spacer()
                     Text(landmark.state)
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
-                
-                Divider()
-                
-                Text("Informazioni su: \(landmark.name)")
-                    .font(.title2)
+                .foregroundStyle(.inkMuted)
+
+                HairlineRule()
+
+                Text("Informazioni su \(landmark.name)")
+                    .font(.atlas(19))
+                    .foregroundStyle(.ink)
                 Text(landmark.description)
+                    .font(.system(.body, design: .serif))
+                    .lineSpacing(5)
+                    .foregroundStyle(.ink)
             }
             .padding()
         }
+        .background(Color.paper)
         .navigationTitle(landmark.name)
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: modelData.landmarks[landmarkIndex].isFavorite) { _, newValue in
+            modelData.updateFavorite(id: landmark.id, isFavorite: newValue)
+        }
+        .alert(
+            "Errore",
+            isPresented: Binding(
+                get: { modelData.errorMessage != nil },
+                set: { if !$0 { modelData.errorMessage = nil } }
+            )
+        ) {
+            Button("OK") { modelData.errorMessage = nil }
+        } message: {
+            Text(modelData.errorMessage ?? "")
+        }
     }
 }
 

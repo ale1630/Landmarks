@@ -24,28 +24,40 @@ struct ProfileEditor: View {
         List {
             HStack {
                 Text("Nome Utente")
+                    .foregroundStyle(.ink)
                 Spacer()
                 TextField("Nome Utente", text: $profile.username)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.inkMuted)
                     .multilineTextAlignment(.trailing)
             }
-            
+            .listRowBackground(Color.paper)
+
             Toggle(isOn: $profile.prefersNotifications) {
                 Text("Abilita Notifiche")
+                    .foregroundStyle(.ink)
             }
-            
+            .tint(.accentColor)
+            .listRowBackground(Color.paper)
+
             Picker("Foto Stagionale", selection: $profile.seasonalPhoto) {
                 ForEach(Profile.Season.allCases) { season in
                     Text(season.rawValue).tag(season)
                 }
             }
-            
+            .foregroundStyle(.ink)
+            .listRowBackground(Color.paper)
+
             DatePicker(selection: $profile.goalDate, in: dateRange, displayedComponents: .date){
                 Text("Data di nascita")
+                    .foregroundStyle(.ink)
             }
-            
-            
+            .tint(.accentColor)
+            .listRowBackground(Color.paper)
         }
+        .listStyle(.plain)
+        .listRowSeparatorTint(.hairline)
+        .scrollContentBackground(.hidden)
+        .background(Color.paper)
     }
 }
 

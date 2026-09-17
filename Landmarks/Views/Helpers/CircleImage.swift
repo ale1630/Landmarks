@@ -14,9 +14,9 @@ struct CircleImage: View {
         image
             .clipShape(Circle())
             .overlay {
-                Circle().stroke(.white, lineWidth: 4)
+                Circle().stroke(.paper, lineWidth: 4)
             }
-            .shadow(radius: 7)
+            .shadow(color: .ink.opacity(0.25), radius: 8, y: 4)
     }
 }
 

@@ -14,17 +14,24 @@ struct CategoryItem: View {
     
     
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 8) {
             landmark.image
                 .renderingMode(.original)
                 .resizable()
-                .frame(width: 155, height: 155)
-                .cornerRadius(5)
+                .aspectRatio(1, contentMode: .fill)
+                .frame(width: 150, height: 150)
+                .clipped()
+                .hairlineBorder(cornerRadius: 2)
+
             Text(landmark.name)
-                .foregroundStyle(.primary)
+                .font(.atlas(15, weight: .medium))
+                .foregroundStyle(.ink)
+            Text(landmark.state)
                 .font(.caption)
+                .foregroundStyle(.inkMuted)
         }
-        .padding(.leading, 15)
+        .padding(.leading, 16)
+        .padding(.trailing, 4)
     }
 }
 

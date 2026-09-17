@@ -19,16 +19,19 @@ struct ProfileHost: View {
         VStack(alignment: .leading, spacing: 20) {
             HStack {
                 if editMode?.wrappedValue == .active {
-                    Button("Cancella", role: .cancel) {
+                    Button("Annulla", role: .cancel) {
                         draftProfile = modelData.profile
                         editMode?.animation().wrappedValue = .inactive
                     }
+                    .tint(.inkMuted)
                 }
                 Spacer()
                 EditButton()
+                    .tint(.accentColor)
             }
-            
-            
+
+            HairlineRule()
+
             if editMode?.wrappedValue == .inactive {
                 ProfileSummary(profile: modelData.profile)
             } else {
@@ -37,11 +40,12 @@ struct ProfileHost: View {
                         draftProfile = modelData.profile
                     }
                     .onDisappear {
-                        modelData.profile = draftProfile
+                        modelData.saveProfile(draftProfile)
                     }
             }
         }
         .padding()
+        .background(Color.paper)
     }
 }
 

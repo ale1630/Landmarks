@@ -18,23 +18,27 @@ struct ProfileSummary: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Text(profile.username)
-                    .bold()
-                    .font(.title)
-                
-                
+                    .font(.atlas(28))
+                    .foregroundStyle(.ink)
+
                 Text("Notifiche: \(profile.prefersNotifications ? "On": "Off" )")
                 Text("Foto Stagionale: \(profile.seasonalPhoto.rawValue)")
-                
+
                 Text("Data di nascita: ") + Text(profile.goalDate, style: .date)
-                
-                
-                Divider()
-                
-                
+            }
+            .font(.subheadline)
+            .foregroundStyle(.inkMuted)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HairlineRule()
+                    .padding(.vertical, 6)
+
                 VStack(alignment: .leading) {
                     Text("Badge Vinti")
-                        .font(.headline)
-                    
+                        .font(.atlas(17))
+                        .foregroundStyle(.ink)
+
                     ScrollView(.horizontal) {
                         HStack {
                             HikeBadge(name: "Prima Escursione")

@@ -11,19 +11,26 @@ struct LandmarkRow: View {
     var landmark: Landmark
     
     var body: some View {
-        HStack {
+        HStack(spacing: 14) {
             landmark.image
                 .resizable()
-                .frame(width: 50, height: 50)
+                .scaledToFill()
+                .frame(width: 44, height: 44)
+                .clipShape(Circle())
+
             Text(landmark.name)
-            
+                .font(.atlas(17))
+                .foregroundStyle(.ink)
+
             Spacer()
-            
+
             if landmark.isFavorite {
                 Image(systemName: "star.fill")
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(Color.accentColor)
+                    .font(.caption)
             }
         }
+        .padding(.vertical, 6)
     }
 }
 

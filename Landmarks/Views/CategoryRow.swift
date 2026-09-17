@@ -13,12 +13,18 @@ struct CategoryRow: View {
     var items: [Landmark]
     
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(categoryName)
-                .font(.headline)
-                .padding(.leading, 15)
-                .padding(.top, 5)
-            
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Text(categoryName)
+                    .font(.atlas(19))
+                    .italic()
+                    .foregroundStyle(.ink)
+                HairlineRule()
+            }
+            .padding(.leading, 16)
+            .padding(.trailing, 16)
+            .padding(.top, 12)
+
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(items) { landmark in
@@ -29,8 +35,8 @@ struct CategoryRow: View {
                         }
                     }
                 }
+                .padding(.bottom, 12)
             }
-            .frame(height: 185)
         }
     }
 }
