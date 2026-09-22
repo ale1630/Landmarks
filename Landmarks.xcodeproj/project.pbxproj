@@ -18,6 +18,7 @@
 		7180846D2BA459FC00EC3C9F /* Badge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7180846C2BA459FC00EC3C9F /* Badge.swift */; };
 		71967C452F8ACF2D00B2150E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C442F8ACF2D00B2150E /* FirebaseCore */; };
 		71967C472F8ACF2D00B2150E /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C462F8ACF2D00B2150E /* FirebaseFirestore */; };
+		7150678530595C100015F023 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7150678630595C110015F023 /* FirebaseAuth */; };
 		71C6008E2BA4832100D49519 /* Hike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6008D2BA4832100D49519 /* Hike.swift */; };
 		71C6009A2BA49FEF00D49519 /* CategoryHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600992BA49FEF00D49519 /* CategoryHome.swift */; };
 		71C6009C2BA4A4D100D49519 /* CategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009B2BA4A4D100D49519 /* CategoryRow.swift */; };
@@ -117,6 +118,7 @@
 			files = (
 				71967C452F8ACF2D00B2150E /* FirebaseCore in Frameworks */,
 				71967C472F8ACF2D00B2150E /* FirebaseFirestore in Frameworks */,
+				7150678530595C100015F023 /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -300,6 +302,7 @@
 			packageProductDependencies = (
 				71967C442F8ACF2D00B2150E /* FirebaseCore */,
 				71967C462F8ACF2D00B2150E /* FirebaseFirestore */,
+				7150678630595C110015F023 /* FirebaseAuth */,
 			);
 			productName = Landmarks;
 			productReference = 718084632BA4353400EC3C9F /* Landmarks.app */;
@@ -711,6 +714,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
+		};
+		7150678630595C110015F023 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71967C432F8ACF2D00B2150E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

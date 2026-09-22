@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import FirebaseAuth
 import FirebaseFirestore
 import SwiftData
 
@@ -101,22 +102,55 @@ class ModelData {
         syncProfileToFirestore()
     }
 
-    // MARK: - Firestore (profilo)
+    // MARK: - Firestore (profilo per utente, accesso anonimo)
 
-    private func syncProfileToFirestore() {
-        do {
-            try Firestore.firestore().collection("profiles").document("shared").setData(from: profile, merge: true)
-        } catch {
-            errorMessage = "Impossibile sincronizzare il profilo: \(error.localizedDescription)"
+    private var profileDocument: DocumentReference? {
+        guard let uid = Auth.auth().currentUser?.uid else { return nil }
+        return Firestore.firestore().collection("profiles").document(uid)
+    }
+
+    /// Accede in modo anonimo (l'accesso persiste tra gli avvii) e scarica il profilo.
+    func connectProfile() {
+        if Auth.auth().currentUser != nil {
+            fetchProfile()
+            return
+        }
+        Auth.auth().signInAnonymously { _, error in
+            if let error {
+                // Il profilo resta comunque salvato sul dispositivo.
+                print("Accesso anonimo non riuscito: \(error.localizedDescription)")
+                return
+            }
+            self.fetchProfile()
         }
     }
 
-    func fetchProfile() {
-        Firestore.firestore().collection("profiles").document("shared").getDocument { snapshot, _ in
-            guard let snapshot = snapshot, snapshot.exists,
-                  let decoded = try? snapshot.data(as: Profile.self) else { return }
-            self.profile = decoded
-            self.saveProfileToCache()
+    private func fetchProfile() {
+        profileDocument?.getDocument { snapshot, error in
+            guard error == nil, let snapshot else { return }
+            if !snapshot.exists {
+                // Primo accesso: il documento parte dal profilo già salvato sul dispositivo.
+                self.syncProfileToFirestore()
+            } else if let decoded = try? snapshot.data(as: Profile.self) {
+                self.profile = decoded
+                self.saveProfileToCache()
+            }
+        }
+    }
+
+    private func syncProfileToFirestore() {
+        guard let document = profileDocument else {
+            errorMessage = "Profilo salvato solo su questo dispositivo: la connessione a Firebase non è disponibile."
+            return
+        }
+        do {
+            try document.setData(from: profile, merge: true) { error in
+                if let error {
+                    self.errorMessage = "Impossibile sincronizzare il profilo: \(error.localizedDescription)"
+                }
+            }
+        } catch {
+            errorMessage = "Impossibile sincronizzare il profilo: \(error.localizedDescription)"
         }
     }
 

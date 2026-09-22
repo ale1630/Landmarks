@@ -22,7 +22,7 @@ struct LandmarksApp: App {
                 .task {
                     // Firebase è acceso: scarichiamo landmarks e profilo in sicurezza
                     modelData.fetchLandmarks()
-                    modelData.fetchProfile()
+                    modelData.connectProfile()
 
                     // SCOMMENTA LA RIGA SOTTO SOLO AL PRIMO AVVIO PER CARICARE I DATI, POI RICOMMENTALA
                     //modelData.uploadJSONToFirestore()
