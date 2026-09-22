@@ -148,8 +148,9 @@ class ModelData {
         }
     }
 
-    func updateFavorite(id: Int, isFavorite: Bool) {
-        // La cache riflette immediatamente lo stato locale (il binding ha già aggiornato landmarks)
+    func setFavorite(_ isFavorite: Bool, for id: Int) {
+        guard let index = landmarks.firstIndex(where: { $0.id == id }) else { return }
+        landmarks[index].isFavorite = isFavorite
         saveToCache()
 
         let db = Firestore.firestore()

@@ -23,7 +23,13 @@
     "testTimeoutsEnabled" : true
   },
   "testTargets" : [
-
+    {
+      "target" : {
+        "containerPath" : "container:Landmarks.xcodeproj",
+        "identifier" : "710469522DCE0F36006C5754",
+        "name" : "LandmarksUITests"
+      }
+    }
   ],
   "version" : 1
 }

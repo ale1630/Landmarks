@@ -11,13 +11,20 @@ struct LandmarkDetail: View {
     @Environment(ModelData.self) var modelData
     var landmark: Landmark
     
-    var landmarkIndex: Int {
-        modelData.landmarks.firstIndex(where: { $0.id == landmark.id })!
+    /// Lo stato aggiornato del luogo; se un refresh lo ha rimosso dall'elenco,
+    /// resta mostrata l'ultima versione ricevuta invece di crashare.
+    private var current: Landmark {
+        modelData.landmarks.first(where: { $0.id == landmark.id }) ?? landmark
     }
-    
+
+    private var isFavorite: Binding<Bool> {
+        Binding(
+            get: { current.isFavorite },
+            set: { modelData.setFavorite($0, for: landmark.id) }
+        )
+    }
+
     var body: some View {
-        @Bindable var modelData = modelData
-        
         ScrollView {
             MapView(coordinate: landmark.locationCoordinate, title: landmark.name)
                 .frame(height: 300)
@@ -31,7 +38,7 @@ struct LandmarkDetail: View {
                     Text(landmark.name)
                         .font(.atlas(30))
                         .foregroundStyle(.ink)
-                    FavoriteButton(isSet: $modelData.landmarks[landmarkIndex].isFavorite)
+                    FavoriteButton(isSet: isFavorite)
                 }
 
                 HStack {
@@ -72,9 +79,6 @@ struct LandmarkDetail: View {
                     .font(.atlas(17))
                     .foregroundStyle(.ink)
             }
-        }
-        .onChange(of: modelData.landmarks[landmarkIndex].isFavorite) { _, newValue in
-            modelData.updateFavorite(id: landmark.id, isFavorite: newValue)
         }
         .alert(
             "Errore",
