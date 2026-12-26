@@ -23,7 +23,7 @@ struct LandmarkDetail: View {
             MapView(coordinate: landmark.locationCoordinate, title: landmark.name)
                 .frame(height: 300)
             
-            CircleImage(image: landmark.image)
+            CircleImage(landmark: landmark)
                 .offset(y: -130)
                 .padding(.bottom, -130)
             

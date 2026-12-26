@@ -15,12 +15,8 @@ struct CategoryItem: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            landmark.image
-                .renderingMode(.original)
-                .resizable()
-                .aspectRatio(1, contentMode: .fill)
+            LandmarkPhoto(landmark: landmark)
                 .frame(width: 150, height: 150)
-                .clipped()
                 .hairlineBorder(cornerRadius: 2)
 
             Text(landmark.name)

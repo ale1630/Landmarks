@@ -13,9 +13,7 @@ struct LandmarkRow: View {
     
     var body: some View {
         HStack(spacing: 14) {
-            landmark.image
-                .resizable()
-                .scaledToFill()
+            LandmarkPhoto(landmark: landmark)
                 .frame(width: 44, height: 44)
                 .clipShape(Circle())
 

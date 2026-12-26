@@ -108,7 +108,7 @@
         "name": "Adige",
         "category": "Fiumi",
         "city": "Curon Venosta",
-        "state": "Trentino Alto-Adige",
+        "state": "Trentino-Alto Adige",
         "id": 1008,
         "isFeatured": false,
         "park": "Lago di Resia",
@@ -213,7 +213,7 @@
         "name": "Marmolada",
         "category": "Montagne",
         "city": "",
-        "state": "Trentino Alto-Adige",
+        "state": "Trentino-Alto Adige",
         "id": 1015,
         "isFeatured": false,
         "park": "Dolomiti",
@@ -302,7 +302,7 @@
     {
         "name": "Lago di Garda",
         "category": "Laghi",
-        "city": "Perschiera del Garda",
+        "city": "Peschiera del Garda",
         "state": "Veneto",
         "id": 1021,
         "isFeatured": false,
@@ -373,6 +373,635 @@
         },
         "description": "Il lago Trasimeno è un lago tettonico della provincia di Perugia, nella regione Umbria. Con una superficie di 128 km², è il lago più esteso dell'Italia centrale, quarto tra i laghi d'Italia subito dopo il lago di Como; tale estensione si affianca, però, ad una scarsa profondità (media 4,3 m, massima 6 m), che lo fa classificare come un lago tipo laminare.",
         "imageName": "trasimeno"
+    },
+    {
+        "name": "Bologna",
+        "category": "Città",
+        "city": "Bologna",
+        "state": "Emilia-Romagna",
+        "id": 1026,
+        "isFeatured": false,
+        "park": "Le due torri e i portici",
+        "coordinates": {
+            "longitude": 11.33875,
+            "latitude": 44.49381
+        },
+        "description": "Bologna è il capoluogo dell'Emilia-Romagna. È sede dell'Alma Mater Studiorum, considerata la più antica università del mondo occidentale, la cui fondazione è fatta risalire per tradizione al 1088. \nIl centro storico è noto per le torri medievali, tra cui la Garisenda e gli Asinelli, e per i portici, iscritti nel patrimonio mondiale dell'UNESCO nel 2021.",
+        "imageName": "bologna"
+    },
+    {
+        "name": "Genova",
+        "category": "Città",
+        "city": "Genova",
+        "state": "Liguria",
+        "id": 1027,
+        "isFeatured": false,
+        "park": "La Lanterna",
+        "coordinates": {
+            "longitude": 8.94439,
+            "latitude": 44.40478
+        },
+        "description": "Genova è il capoluogo della Liguria e uno dei principali porti italiani. Per secoli fu capitale di una potente repubblica marinara, detta la Superba. \nLe Strade Nuove e il sistema dei Palazzi dei Rolli sono patrimonio dell'UNESCO dal 2006. Il suo simbolo è la Lanterna, il faro che domina il porto.",
+        "imageName": "genova"
+    },
+    {
+        "name": "Palermo",
+        "category": "Città",
+        "city": "Palermo",
+        "state": "Sicilia",
+        "id": 1028,
+        "isFeatured": false,
+        "park": "La Conca d'Oro",
+        "coordinates": {
+            "longitude": 13.3636,
+            "latitude": 38.1166
+        },
+        "description": "Palermo è il capoluogo della Sicilia. Fondata dai Fenici, fu capitale dell'emirato arabo di Sicilia e poi del regno normanno. \nL'incontro tra queste culture ha lasciato monumenti come la Cappella Palatina, che fa parte del sito UNESCO della Palermo arabo-normanna insieme alle cattedrali di Cefalù e Monreale.",
+        "imageName": "palermo"
+    },
+    {
+        "name": "Bari",
+        "category": "Città",
+        "city": "Bari",
+        "state": "Puglia",
+        "id": 1029,
+        "isFeatured": false,
+        "park": "Bari Vecchia",
+        "coordinates": {
+            "longitude": 16.86982,
+            "latitude": 41.12066
+        },
+        "description": "Bari è il capoluogo della Puglia e un importante porto sull'Adriatico. \nIl borgo antico, Bari Vecchia, custodisce la basilica di San Nicola, costruita per accogliere le reliquie del santo giunte da Myra nel 1087 e ancora oggi meta di pellegrinaggio per cattolici e ortodossi.",
+        "imageName": "bari"
+    },
+    {
+        "name": "Verona",
+        "category": "Città",
+        "city": "Verona",
+        "state": "Veneto",
+        "id": 1030,
+        "isFeatured": false,
+        "park": "L'Arena",
+        "coordinates": {
+            "longitude": 10.9938,
+            "latitude": 45.43854
+        },
+        "description": "Verona è una città del Veneto attraversata dall'Adige. \nIl suo monumento più celebre è l'Arena, anfiteatro romano che ogni estate ospita una stagione lirica. William Shakespeare vi ambientò Romeo e Giulietta. Il centro storico è patrimonio dell'UNESCO dal 2000.",
+        "imageName": "verona"
+    },
+    {
+        "name": "Catania",
+        "category": "Città",
+        "city": "Catania",
+        "state": "Sicilia",
+        "id": 1031,
+        "isFeatured": false,
+        "park": "Il Liotru",
+        "coordinates": {
+            "longitude": 15.07041,
+            "latitude": 37.49223
+        },
+        "description": "Catania sorge sulla costa orientale della Sicilia, ai piedi dell'Etna. \nDistrutta dal terremoto del 1693, fu ricostruita in stile barocco usando anche la pietra lavica. Il suo simbolo è l'elefante di piazza del Duomo, chiamato Liotru. Vi nacque il compositore Vincenzo Bellini.",
+        "imageName": "catania"
+    },
+    {
+        "name": "Cagliari",
+        "category": "Città",
+        "city": "Cagliari",
+        "state": "Sardegna",
+        "id": 1032,
+        "isFeatured": false,
+        "park": "Il quartiere Castello",
+        "coordinates": {
+            "longitude": 9.11917,
+            "latitude": 39.23054
+        },
+        "description": "Cagliari è il capoluogo della Sardegna, affacciata sul golfo degli Angeli. \nIl quartiere storico di Castello domina la città dall'alto di un colle. Poco distanti si trovano la spiaggia del Poetto e lo stagno di Molentargius, dove nidificano i fenicotteri rosa.",
+        "imageName": "cagliari"
+    },
+    {
+        "name": "Trieste",
+        "category": "Città",
+        "city": "Trieste",
+        "state": "Friuli-Venezia Giulia",
+        "id": 1033,
+        "isFeatured": false,
+        "park": "La città della bora",
+        "coordinates": {
+            "longitude": 13.77678,
+            "latitude": 45.64953
+        },
+        "description": "Trieste è il capoluogo del Friuli-Venezia Giulia, tra il mare Adriatico e l'altopiano del Carso. \nFu a lungo il principale porto dell'Impero austro-ungarico. Piazza Unità d'Italia si apre direttamente sul mare. È la città di Italo Svevo e Umberto Saba, e vi visse James Joyce.",
+        "imageName": "trieste"
+    },
+    {
+        "name": "Perugia",
+        "category": "Città",
+        "city": "Perugia",
+        "state": "Umbria",
+        "id": 1034,
+        "isFeatured": false,
+        "park": "La Fontana Maggiore",
+        "coordinates": {
+            "longitude": 12.38878,
+            "latitude": 43.1122
+        },
+        "description": "Perugia è il capoluogo dell'Umbria. Importante città etrusca, conserva di quell'epoca tratti di mura e un grande arco d'ingresso. \nIl cuore del centro è la Fontana Maggiore, opera duecentesca di Nicola e Giovanni Pisano. La città ospita un'antica università e il festival Umbria Jazz.",
+        "imageName": "perugia"
+    },
+    {
+        "name": "Siena",
+        "category": "Città",
+        "city": "Siena",
+        "state": "Toscana",
+        "id": 1035,
+        "isFeatured": false,
+        "park": "Piazza del Campo",
+        "coordinates": {
+            "longitude": 11.33064,
+            "latitude": 43.31822
+        },
+        "description": "Siena è una città della Toscana, celebre per il suo centro medievale, patrimonio dell'UNESCO dal 1995. \nPiazza del Campo, a forma di conchiglia, ospita due volte l'anno il Palio, la corsa di cavalli tra le contrade che si tiene il 2 luglio e il 16 agosto.",
+        "imageName": "siena"
+    },
+    {
+        "name": "Matera",
+        "category": "Città",
+        "city": "Matera",
+        "state": "Basilicata",
+        "id": 1036,
+        "isFeatured": false,
+        "park": "I Sassi",
+        "coordinates": {
+            "longitude": 16.60463,
+            "latitude": 40.66599
+        },
+        "description": "Matera è una città della Basilicata famosa per i Sassi, antichi rioni con abitazioni e chiese scavate nella roccia. \nI Sassi e il parco delle chiese rupestri sono patrimonio dell'UNESCO dal 1993. Nel 2019 Matera è stata Capitale europea della cultura.",
+        "imageName": "matera"
+    },
+    {
+        "name": "Lecce",
+        "category": "Città",
+        "city": "Lecce",
+        "state": "Puglia",
+        "id": 1037,
+        "isFeatured": false,
+        "park": "Il barocco leccese",
+        "coordinates": {
+            "longitude": 18.17244,
+            "latitude": 40.35481
+        },
+        "description": "Lecce è il principale centro del Salento, in Puglia. \nÈ nota per il barocco leccese, scolpito nella pietra locale, tenera e di colore dorato: ne è l'esempio più celebre la basilica di Santa Croce. In piazza Sant'Oronzo si trovano i resti di un anfiteatro romano.",
+        "imageName": "lecce"
+    },
+    {
+        "name": "Ticino",
+        "category": "Fiumi",
+        "city": "Pavia",
+        "state": "Lombardia",
+        "id": 1038,
+        "isFeatured": false,
+        "park": "Parco del Ticino",
+        "coordinates": {
+            "longitude": 8.7007,
+            "latitude": 45.5754
+        },
+        "description": "Il Ticino nasce in Svizzera, nella zona del passo della Novena, attraversa il lago Maggiore e confluisce nel Po poco a valle di Pavia. \nÈ il più importante affluente del Po per portata d'acqua. Nel tratto italiano le sue rive sono protette da parchi naturali.",
+        "imageName": "ticino"
+    },
+    {
+        "name": "Piave",
+        "category": "Fiumi",
+        "city": "Belluno",
+        "state": "Veneto",
+        "id": 1039,
+        "isFeatured": false,
+        "park": "Monte Peralba",
+        "coordinates": {
+            "longitude": 11.9729,
+            "latitude": 46.0021
+        },
+        "description": "Il Piave nasce dal monte Peralba, nelle Alpi Carniche, e sfocia nel mare Adriatico a nord-est di Venezia. \nDurante la prima guerra mondiale, dopo Caporetto, divenne la linea di resistenza dell'esercito italiano; per questo è ricordato come fiume sacro alla Patria.",
+        "imageName": "piave"
+    },
+    {
+        "name": "Brenta",
+        "category": "Fiumi",
+        "city": "Bassano del Grappa",
+        "state": "Veneto",
+        "id": 1040,
+        "isFeatured": false,
+        "park": "Il Ponte degli Alpini",
+        "coordinates": {
+            "longitude": 11.72739,
+            "latitude": 45.76656
+        },
+        "description": "Il Brenta nasce in Trentino dai laghi di Levico e Caldonazzo e sfocia nell'Adriatico presso Chioggia, dopo un corso di circa 174 km. \nA Bassano del Grappa è attraversato dal Ponte Vecchio, o Ponte degli Alpini, ponte coperto in legno progettato da Andrea Palladio.",
+        "imageName": "brenta"
+    },
+    {
+        "name": "Volturno",
+        "category": "Fiumi",
+        "city": "Capua",
+        "state": "Campania",
+        "id": 1041,
+        "isFeatured": false,
+        "park": "Il fiume di Capua",
+        "coordinates": {
+            "longitude": 14.21269,
+            "latitude": 41.10519
+        },
+        "description": "Il Volturno, lungo circa 175 km, è il principale fiume dell'Italia meridionale per lunghezza. Nasce in Molise e sfocia nel mar Tirreno presso Castel Volturno, in Campania. \nSulle sue rive si combatté, nell'ottobre 1860, la battaglia del Volturno tra i garibaldini e l'esercito borbonico.",
+        "imageName": "volturno"
+    },
+    {
+        "name": "Ofanto",
+        "category": "Fiumi",
+        "city": "Melfi",
+        "state": "Basilicata",
+        "id": 1042,
+        "isFeatured": false,
+        "park": "Il fiume di Canne",
+        "coordinates": {
+            "longitude": 15.5761,
+            "latitude": 41.0264
+        },
+        "description": "L'Ofanto nasce in Irpinia, attraversa Campania, Basilicata e Puglia e sfocia nell'Adriatico vicino a Barletta, dopo circa 170 km. \nPresso il suo corso inferiore si combatté nel 216 a.C. la battaglia di Canne, in cui Annibale sconfisse i Romani.",
+        "imageName": "ofanto"
+    },
+    {
+        "name": "Dora Baltea",
+        "category": "Fiumi",
+        "city": "Aosta",
+        "state": "Valle d'Aosta",
+        "id": 1043,
+        "isFeatured": false,
+        "park": "I ghiacciai del Monte Bianco",
+        "coordinates": {
+            "longitude": 7.6867,
+            "latitude": 45.6793
+        },
+        "description": "La Dora Baltea nasce dai ghiacciai del massiccio del Monte Bianco e percorre tutta la Valle d'Aosta. \nEntra poi in Piemonte, passa per Ivrea e confluisce nel Po da sinistra. Grazie ai ghiacciai ha portate abbondanti anche in estate.",
+        "imageName": "doraBaltea"
+    },
+    {
+        "name": "Tanaro",
+        "category": "Fiumi",
+        "city": "Alba",
+        "state": "Piemonte",
+        "id": 1044,
+        "isFeatured": false,
+        "park": "Tra Langhe e Roero",
+        "coordinates": {
+            "longitude": 7.9855,
+            "latitude": 44.7014
+        },
+        "description": "Il Tanaro nasce nelle Alpi Liguri ed è uno dei maggiori affluenti di destra del Po. \nScorre in Piemonte tra le colline delle Langhe e del Roero e bagna Alba, Asti e Alessandria. È ricordato anche per la grave alluvione del novembre 1994.",
+        "imageName": "tanaro"
+    },
+    {
+        "name": "Simeto",
+        "category": "Fiumi",
+        "city": "Catania",
+        "state": "Sicilia",
+        "id": 1045,
+        "isFeatured": false,
+        "park": "Oasi del Simeto",
+        "coordinates": {
+            "longitude": 14.777,
+            "latitude": 37.6526
+        },
+        "description": "Il Simeto è uno dei principali fiumi della Sicilia. Scorre a ovest dell'Etna, attraversa la piana di Catania e sfocia nel mar Ionio. \nLungo il corso medio ha scavato gole nelle colate laviche; la foce è protetta da una riserva naturale.",
+        "imageName": "simeto"
+    },
+    {
+        "name": "Gran Paradiso",
+        "category": "Montagne",
+        "city": "",
+        "state": "Valle d'Aosta",
+        "id": 1046,
+        "isFeatured": false,
+        "park": "Parco nazionale Gran Paradiso",
+        "coordinates": {
+            "longitude": 7.26972,
+            "latitude": 45.51444
+        },
+        "description": "Il Gran Paradiso, alto 4061 metri, si trova nelle Alpi Graie ed è la montagna più alta interamente in territorio italiano. \nDà il nome al parco nazionale istituito nel 1922, il più antico d'Italia, nato per proteggere lo stambecco.",
+        "imageName": "granParadiso"
+    },
+    {
+        "name": "Monviso",
+        "category": "Montagne",
+        "city": "",
+        "state": "Piemonte",
+        "id": 1047,
+        "isFeatured": false,
+        "park": "Alpi Cozie",
+        "coordinates": {
+            "longitude": 7.09167,
+            "latitude": 44.6675
+        },
+        "description": "Il Monviso, alto 3841 metri, è la montagna più alta delle Alpi Cozie. \nIsolato rispetto alle cime vicine, è riconoscibile da gran parte della pianura piemontese ed è detto Re di Pietra. Alle sue pendici, a Pian del Re, si trovano le sorgenti del Po.",
+        "imageName": "monviso"
+    },
+    {
+        "name": "Tre Cime di Lavaredo",
+        "category": "Montagne",
+        "city": "",
+        "state": "Veneto",
+        "id": 1048,
+        "isFeatured": false,
+        "park": "Dolomiti di Sesto",
+        "coordinates": {
+            "longitude": 12.30267,
+            "latitude": 46.61872
+        },
+        "description": "Le Tre Cime di Lavaredo sono tra le montagne più famose delle Dolomiti, al confine tra Veneto e Alto Adige. \nLa più alta, la Cima Grande, raggiunge i 2999 metri; ai suoi lati si trovano la Cima Ovest e la Cima Piccola. Le Dolomiti sono patrimonio dell'UNESCO dal 2009.",
+        "imageName": "treCime"
+    },
+    {
+        "name": "Ortles",
+        "category": "Montagne",
+        "city": "",
+        "state": "Trentino-Alto Adige",
+        "id": 1049,
+        "isFeatured": false,
+        "park": "Parco nazionale dello Stelvio",
+        "coordinates": {
+            "longitude": 10.545,
+            "latitude": 46.50889
+        },
+        "description": "L'Ortles, alto 3905 metri, è la montagna più alta del Trentino-Alto Adige e dà il nome al gruppo dell'Ortles-Cevedale. \nSi trova nel parco nazionale dello Stelvio. La prima salita risale al 1804. Durante la prima guerra mondiale sulla vetta furono portati pezzi di artiglieria austro-ungarici.",
+        "imageName": "ortles"
+    },
+    {
+        "name": "Adamello",
+        "category": "Montagne",
+        "city": "",
+        "state": "Lombardia",
+        "id": 1050,
+        "isFeatured": false,
+        "park": "Parco dell'Adamello",
+        "coordinates": {
+            "longitude": 10.49639,
+            "latitude": 46.15611
+        },
+        "description": "L'Adamello, alto 3539 metri, si trova in Lombardia, vicino al confine con il Trentino. \nIl gruppo montuoso ospita il più esteso ghiacciaio delle Alpi italiane e fu teatro della Guerra Bianca, combattuta in alta quota durante la prima guerra mondiale.",
+        "imageName": "adamello"
+    },
+    {
+        "name": "Monte Cimone",
+        "category": "Montagne",
+        "city": "",
+        "state": "Emilia-Romagna",
+        "id": 1051,
+        "isFeatured": false,
+        "park": "Appennino modenese",
+        "coordinates": {
+            "longitude": 10.70139,
+            "latitude": 44.19389
+        },
+        "description": "Il monte Cimone, alto 2165 metri, è la vetta più elevata dell'Appennino settentrionale e dell'Emilia-Romagna. \nSi trova in provincia di Modena. Sulla cima sorge una stazione meteorologica e di ricerca sull'atmosfera; sui versanti c'è un noto comprensorio sciistico.",
+        "imageName": "monteCimone"
+    },
+    {
+        "name": "Maiella",
+        "category": "Montagne",
+        "city": "",
+        "state": "Abruzzo",
+        "id": 1052,
+        "isFeatured": false,
+        "park": "Parco nazionale della Maiella",
+        "coordinates": {
+            "longitude": 14.08591,
+            "latitude": 42.08633
+        },
+        "description": "La Maiella è un massiccio calcareo dell'Abruzzo, il secondo più alto degli Appennini dopo il Gran Sasso. \nLa cima maggiore è il monte Amaro, di 2793 metri. L'area è protetta da un parco nazionale e conserva numerosi eremi scavati nella roccia.",
+        "imageName": "maiella"
+    },
+    {
+        "name": "Pollino",
+        "category": "Montagne",
+        "city": "",
+        "state": "Calabria",
+        "id": 1053,
+        "isFeatured": false,
+        "park": "Parco nazionale del Pollino",
+        "coordinates": {
+            "longitude": 16.2175,
+            "latitude": 39.89472
+        },
+        "description": "Il Pollino è un massiccio dell'Appennino meridionale, tra Calabria e Basilicata. \nLa vetta più alta è la Serra Dolcedorme, di 2267 metri. Il parco nazionale è il più esteso d'Italia e ha per simbolo il pino loricato, albero raro che cresce sulle creste.",
+        "imageName": "pollino"
+    },
+    {
+        "name": "Stromboli",
+        "category": "Vulcani",
+        "city": "Lipari",
+        "state": "Sicilia",
+        "id": 1054,
+        "isFeatured": false,
+        "park": "Isole Eolie",
+        "coordinates": {
+            "longitude": 15.213,
+            "latitude": 38.789
+        },
+        "description": "Lo Stromboli è un vulcano attivo che forma l'omonima isola delle Eolie e si alza per circa 920 metri sul mar Tirreno. \nLa sua attività persistente, fatta di esplosioni regolari, ha dato origine al termine eruzione stromboliana. I bagliori visibili di notte gli sono valsi il nome di faro del Mediterraneo.",
+        "imageName": "stromboli"
+    },
+    {
+        "name": "Vulcano",
+        "category": "Vulcani",
+        "city": "Lipari",
+        "state": "Sicilia",
+        "id": 1055,
+        "isFeatured": false,
+        "park": "Isole Eolie",
+        "coordinates": {
+            "longitude": 14.962,
+            "latitude": 38.404
+        },
+        "description": "Vulcano è la più meridionale delle isole Eolie. Gli antichi vi collocavano la fucina del dio Vulcano, e dal suo nome deriva la parola vulcano. \nL'ultima eruzione del cratere della Fossa si svolse tra il 1888 e il 1890; oggi l'attività si manifesta con fumarole.",
+        "imageName": "vulcano"
+    },
+    {
+        "name": "Campi Flegrei",
+        "category": "Vulcani",
+        "city": "Pozzuoli",
+        "state": "Campania",
+        "id": 1056,
+        "isFeatured": false,
+        "park": "La Solfatara",
+        "coordinates": {
+            "longitude": 14.139,
+            "latitude": 40.827
+        },
+        "description": "I Campi Flegrei sono una vasta caldera vulcanica a ovest di Napoli, in parte sommersa nel golfo di Pozzuoli. \nL'ultima eruzione, nel 1538, formò il Monte Nuovo. L'area è interessata dal bradisismo, il lento sollevamento e abbassamento del suolo, ed è costantemente sorvegliata.",
+        "imageName": "campiFlegrei"
+    },
+    {
+        "name": "Colli Albani",
+        "category": "Vulcani",
+        "city": "Rocca di Papa",
+        "state": "Lazio",
+        "id": 1057,
+        "isFeatured": false,
+        "park": "Castelli Romani",
+        "coordinates": {
+            "longitude": 12.7,
+            "latitude": 41.73
+        },
+        "description": "I Colli Albani sono un complesso vulcanico quiescente a sud-est di Roma. \nNei suoi crateri si trovano i laghi di Albano e di Nemi. Sui rilievi sorgono i Castelli Romani, tra cui Frascati e Castel Gandolfo, sede della storica residenza estiva dei papi.",
+        "imageName": "colliAlbani"
+    },
+    {
+        "name": "Monte Amiata",
+        "category": "Vulcani",
+        "city": "Abbadia San Salvatore",
+        "state": "Toscana",
+        "id": 1058,
+        "isFeatured": false,
+        "park": "Tra Siena e Grosseto",
+        "coordinates": {
+            "longitude": 11.633,
+            "latitude": 42.9
+        },
+        "description": "Il monte Amiata, alto 1738 metri, è un antico vulcano della Toscana meridionale, tra le province di Siena e Grosseto. \nLa sua attività risale a oltre 200.000 anni fa. È coperto da boschi di faggi e castagni, e per lungo tempo vi fu estratto il mercurio dal cinabro.",
+        "imageName": "monteAmiata"
+    },
+    {
+        "name": "Monte Vulture",
+        "category": "Vulcani",
+        "city": "Rionero in Vulture",
+        "state": "Basilicata",
+        "id": 1059,
+        "isFeatured": false,
+        "park": "Laghi di Monticchio",
+        "coordinates": {
+            "longitude": 15.63556,
+            "latitude": 40.94833
+        },
+        "description": "Il monte Vulture, alto 1326 metri, è un vulcano spento della Basilicata settentrionale. \nNel suo antico cratere si trovano i due laghi di Monticchio. I terreni vulcanici delle sue pendici sono la zona di produzione dell'Aglianico del Vulture.",
+        "imageName": "monteVulture"
+    },
+    {
+        "name": "Pantelleria",
+        "category": "Vulcani",
+        "city": "Pantelleria",
+        "state": "Sicilia",
+        "id": 1060,
+        "isFeatured": false,
+        "park": "Parco nazionale Isola di Pantelleria",
+        "coordinates": {
+            "longitude": 12.02,
+            "latitude": 36.77
+        },
+        "description": "Pantelleria è un'isola vulcanica nel canale di Sicilia, più vicina alla Tunisia che alla costa siciliana. La cima più alta, la Montagna Grande, raggiunge gli 836 metri. \nL'attività vulcanica si manifesta con fumarole e acque calde. La coltivazione della vite ad alberello è patrimonio immateriale dell'UNESCO dal 2014.",
+        "imageName": "pantelleria"
+    },
+    {
+        "name": "Lago d'Orta",
+        "category": "Laghi",
+        "city": "Orta San Giulio",
+        "state": "Piemonte",
+        "id": 1061,
+        "isFeatured": false,
+        "park": "Isola di San Giulio",
+        "coordinates": {
+            "longitude": 8.40667,
+            "latitude": 45.81722
+        },
+        "description": "Il lago d'Orta, o Cusio, si trova in Piemonte, a ovest del lago Maggiore. Ha una superficie di circa 18 km² e una profondità massima di 143 metri. \nDi fronte al borgo di Orta San Giulio sorge l'isola di San Giulio, con la sua antica basilica.",
+        "imageName": "orta"
+    },
+    {
+        "name": "Lago di Braies",
+        "category": "Laghi",
+        "city": "Braies",
+        "state": "Trentino-Alto Adige",
+        "id": 1062,
+        "isFeatured": false,
+        "park": "Parco naturale Fanes-Sennes-Braies",
+        "coordinates": {
+            "longitude": 12.08444,
+            "latitude": 46.69472
+        },
+        "description": "Il lago di Braies si trova in Alto Adige, a quasi 1500 metri di quota, ai piedi della Croda del Becco. \nFormato da una frana che sbarrò la valle, è profondo fino a 36 metri. Il colore verde-azzurro dell'acqua ne fa uno dei laghi più fotografati delle Dolomiti.",
+        "imageName": "braies"
+    },
+    {
+        "name": "Lago di Bracciano",
+        "category": "Laghi",
+        "city": "Bracciano",
+        "state": "Lazio",
+        "id": 1063,
+        "isFeatured": false,
+        "park": "Monti Sabatini",
+        "coordinates": {
+            "longitude": 12.2296,
+            "latitude": 42.1292
+        },
+        "description": "Il lago di Bracciano si trova a nord-ovest di Roma, in una conca di origine vulcanica dei monti Sabatini. \nÈ una riserva idrica della capitale. Sulle sue rive sorgono Bracciano, dominata dal castello Orsini-Odescalchi, Anguillara Sabazia e Trevignano Romano.",
+        "imageName": "bracciano"
+    },
+    {
+        "name": "Lago di Vico",
+        "category": "Laghi",
+        "city": "Caprarola",
+        "state": "Lazio",
+        "id": 1064,
+        "isFeatured": false,
+        "park": "Monti Cimini",
+        "coordinates": {
+            "longitude": 12.16667,
+            "latitude": 42.31667
+        },
+        "description": "Il lago di Vico occupa la caldera di un antico vulcano, in provincia di Viterbo. Si trova a circa 510 metri di quota, ha una superficie di circa 12 km² e una profondità massima vicina ai 50 metri. \nÈ circondato dai boschi dei monti Cimini e tutelato da una riserva naturale.",
+        "imageName": "vico"
+    },
+    {
+        "name": "Lago di Carezza",
+        "category": "Laghi",
+        "city": "Nova Levante",
+        "state": "Trentino-Alto Adige",
+        "id": 1065,
+        "isFeatured": false,
+        "park": "Ai piedi del Latemar",
+        "coordinates": {
+            "longitude": 11.575,
+            "latitude": 46.40917
+        },
+        "description": "Il lago di Carezza è un piccolo lago alpino dell'Alto Adige, a circa 1520 metri di quota, alimentato da sorgenti sotterranee. \nNelle sue acque si specchiano le cime del Latemar. Per i suoi colori è detto anche lago dell'arcobaleno, da una leggenda ladina.",
+        "imageName": "carezza"
+    },
+    {
+        "name": "Lago di Scanno",
+        "category": "Laghi",
+        "city": "Scanno",
+        "state": "Abruzzo",
+        "id": 1066,
+        "isFeatured": false,
+        "park": "Valle del Sagittario",
+        "coordinates": {
+            "longitude": 13.86389,
+            "latitude": 41.92
+        },
+        "description": "Il lago di Scanno si trova in Abruzzo, in provincia dell'Aquila, a oltre 900 metri di quota. \nÈ nato da un'antica frana che sbarrò la valle del Tasso. È celebre per la sua forma a cuore, visibile da un punto panoramico lungo i sentieri sopra il lago.",
+        "imageName": "scanno"
+    },
+    {
+        "name": "Lago Omodeo",
+        "category": "Laghi",
+        "city": "Ula Tirso",
+        "state": "Sardegna",
+        "id": 1067,
+        "isFeatured": false,
+        "park": "Il fiume Tirso",
+        "coordinates": {
+            "longitude": 8.915,
+            "latitude": 40.13611
+        },
+        "description": "Il lago Omodeo è un lago artificiale della Sardegna centro-occidentale, formato dallo sbarramento del fiume Tirso. \nLa diga di Santa Chiara fu inaugurata nel 1924; una seconda, intitolata a Eleonora d'Arborea, è entrata in funzione nel 1997. Porta il nome dell'ingegnere Angelo Omodeo.",
+        "imageName": "omodeo"
     }
 ]
- 
