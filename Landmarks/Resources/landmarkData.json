@@ -6,7 +6,6 @@
         "state": "Lombardia",
         "id": 1001,
         "isFeatured": true,
-        "isFavorite": false,
         "park": "La madonnina e l'Inter",
         "coordinates": {
             "longitude": 9.185778552892932,
@@ -22,7 +21,6 @@
         "state": "Lazio",
         "id": 1002,
         "isFeatured": true,
-        "isFavorite": false,
         "park": "Francesco Totti",
         "coordinates": {
             "longitude": 12.493413281655592,
@@ -38,7 +36,6 @@
         "state": "Toscana",
         "id": 1003,
         "isFeatured": true,
-        "isFavorite": false,
         "park": "Se n'i mondo...",
         "coordinates": {
             "longitude": 11.256413079491898,
@@ -54,7 +51,6 @@
         "state": "Veneto",
         "id": 1004,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Ci sono solo canali",
         "coordinates": {
             "longitude": 12.32071639805314,
@@ -70,7 +66,6 @@
         "state": "Piemonte",
         "id": 1005,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Quello sotto la mole",
         "coordinates": {
             "longitude": 7.68485792096596,
@@ -86,7 +81,6 @@
         "state": "Campania",
         "id": 1006,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Quello di GSkianto",
         "coordinates": {
             "longitude": 14.278801674169058,
@@ -102,7 +96,6 @@
         "state": "Piemonte",
         "id": 1007,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Pian del Re",
         "coordinates": {
             "longitude": 9.721610345801361,
@@ -118,7 +111,6 @@
         "state": "Trentino Alto-Adige",
         "id": 1008,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Lago di Resia",
         "coordinates": {
             "longitude": 11.10115060106852,
@@ -134,7 +126,6 @@
         "state": "Lazio",
         "id": 1009,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Monte Fumaiolo",
         "coordinates": {
             "longitude": 12.611758824123898,
@@ -150,7 +141,6 @@
         "state": "Lombardia",
         "id": 1010,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Quello che non ride mai",
         "coordinates": {
             "longitude": 9.721683108269723,
@@ -166,7 +156,6 @@
         "state": "Toscana",
         "id": 1011,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Parco delle Foreste Casentinesi",
         "coordinates": {
             "longitude": 11.066915761418956,
@@ -182,7 +171,6 @@
         "state": "Lombardia",
         "id": 1012,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Val Alpisella",
         "coordinates": {
             "longitude": 9.509281549526102,
@@ -198,7 +186,6 @@
         "state": "Valle d'Aosta",
         "id": 1013,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Alpi Graie",
         "coordinates": {
             "longitude": 6.869858771375316,
@@ -214,7 +201,6 @@
         "state": "Valle d'Aosta",
         "id": 1014,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Alpi Pennine",
         "coordinates": {
             "longitude": 7.6562585018681855,
@@ -230,7 +216,6 @@
         "state": "Trentino Alto-Adige",
         "id": 1015,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Dolomiti",
         "coordinates": {
             "longitude": 11.84794036969061,
@@ -246,7 +231,6 @@
         "state": "Piemonte",
         "id": 1016,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Massiccio del Monte Rosa",
         "coordinates": {
             "longitude": 7.830600610568412,
@@ -262,7 +246,6 @@
         "state": "Abruzzo",
         "id": 1017,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Parco del Gran Sasso",
         "coordinates": {
             "longitude": 7.830600610568412,
@@ -278,7 +261,6 @@
         "state": "Campania",
         "id": 1018,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Parco nazionale del Vesuvio",
         "coordinates": {
             "longitude": 14.4304072080897,
@@ -294,7 +276,6 @@
         "state": "Sicilia",
         "id": 1019,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Parco dell'Etna",
         "coordinates": {
             "longitude": 14.99395949328432,
@@ -310,7 +291,6 @@
         "state": "Piemonte",
         "id": 1020,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "Parco Pallavicino",
         "coordinates": {
             "longitude": 8.628456492962279,
@@ -326,7 +306,6 @@
         "state": "Veneto",
         "id": 1021,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "",
         "coordinates": {
             "longitude": 10.627878593749637,
@@ -342,7 +321,6 @@
         "state": "Lombardia",
         "id": 1022,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "",
         "coordinates": {
             "longitude": 9.251935789319635,
@@ -358,7 +336,6 @@
         "state": "Lomabardia",
         "id": 1023,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "",
         "coordinates": {
             "longitude": 10.084071771577879,
@@ -374,7 +351,6 @@
         "state": "Lazio",
         "id": 1024,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "",
         "coordinates": {
             "longitude": 11.946670213247724,
@@ -390,7 +366,6 @@
         "state": "Umbria",
         "id": 1025,
         "isFeatured": false,
-        "isFavorite": false,
         "park": "",
         "coordinates": {
             "longitude": 12.106348029632644,

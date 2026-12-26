@@ -10,42 +10,44 @@ import SwiftUI
 
 
 struct ProfileHost: View {
-    @Environment(\.editMode) var editMode
     @Environment(ModelData.self) var modelData
+    @State private var isEditing = false
     @State private var draftProfile = Profile.default
     
     
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack {
-                if editMode?.wrappedValue == .active {
+                if isEditing {
                     Button("Annulla", role: .cancel) {
-                        draftProfile = modelData.profile
-                        editMode?.animation().wrappedValue = .inactive
+                        withAnimation { isEditing = false }
                     }
                     .tint(.inkMuted)
                 }
                 Spacer()
-                EditButton()
-                    .tint(.accentColor)
+                Button(isEditing ? "Fine" : "Modifica") {
+                    if isEditing {
+                        modelData.saveProfile(draftProfile)
+                    } else {
+                        draftProfile = modelData.profile
+                    }
+                    withAnimation { isEditing.toggle() }
+                }
+                .tint(.accentColor)
             }
 
             HairlineRule()
 
-            if editMode?.wrappedValue == .inactive {
-                ProfileSummary(profile: modelData.profile)
-            } else {
+            if isEditing {
                 ProfileEditor(profile: $draftProfile)
-                    .onAppear {
-                        draftProfile = modelData.profile
-                    }
-                    .onDisappear {
-                        modelData.saveProfile(draftProfile)
-                    }
+            } else {
+                ProfileSummary(profile: modelData.profile)
             }
         }
         .padding()
         .background(Color.paper)
+        // Durante la modifica si esce solo con "Annulla" o "Fine".
+        .interactiveDismissDisabled(isEditing)
     }
 }
 

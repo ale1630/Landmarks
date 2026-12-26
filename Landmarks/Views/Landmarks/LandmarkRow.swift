@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LandmarkRow: View {
     var landmark: Landmark
+    var isFavorite = false
     
     var body: some View {
         HStack(spacing: 14) {
@@ -29,7 +30,7 @@ struct LandmarkRow: View {
 
             Spacer()
 
-            if landmark.isFavorite {
+            if isFavorite {
                 Image(systemName: "star.fill")
                     .foregroundStyle(Color.accentColor)
                     .font(.caption)
@@ -46,5 +47,5 @@ struct LandmarkRow: View {
 
 #Preview {
     let landmarks = ModelData().landmarks
-    return LandmarkRow(landmark: landmarks[1])
+    return LandmarkRow(landmark: landmarks[1], isFavorite: true)
 }
