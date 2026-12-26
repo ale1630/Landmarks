@@ -36,6 +36,7 @@ struct PageControl: UIViewRepresentable {
     
     
     func updateUIView(_ uiView: UIPageControl, context: Context) {
+        uiView.numberOfPages = numberOfPages
         uiView.currentPage = currentPage
     }
     

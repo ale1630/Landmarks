@@ -12,9 +12,15 @@ struct Profile: Codable {
     var username: String
     var prefersNotifications = true
     var seasonalPhoto = Season.winter
-    var goalDate = Date()
+    /// Data di nascita; `nil` finché l'utente non la imposta.
+    var goalDate: Date?
 
-    static let `default` = Profile(username: "Alessandro Chiesa")
+    static let `default` = Profile(username: "")
+
+    /// Nome da mostrare, anche quando l'utente non l'ha ancora scelto.
+    var displayName: String {
+        username.isEmpty ? "Ospite" : username
+    }
 
     enum Season: String, CaseIterable, Identifiable, Codable {
         case spring = "🌷"

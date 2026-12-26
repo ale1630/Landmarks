@@ -20,6 +20,9 @@ struct PageView<Page: View>: View {
             PageControl(numberOfPages: pages.count, currentPage: $currentPage)
                 .frame(height: 28)
         }
+        .onChange(of: pages.count) { _, count in
+            currentPage = min(currentPage, max(count - 1, 0))
+        }
     }
 }
 

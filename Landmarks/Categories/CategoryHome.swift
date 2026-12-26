@@ -11,6 +11,7 @@ import SwiftUI
 struct CategoryHome: View {
     @Environment(ModelData.self) var modelData
     @State private var showingProfile = false
+    @State private var selectedFeature: Landmark?
 
     var body: some View {
         NavigationSplitView {
@@ -32,7 +33,16 @@ struct CategoryHome: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.paper)
                 } else {
-                    PageView(pages: modelData.features.map { FeatureCard(landmark: $0) })
+                    // Le pagine vivono in controller UIKit separati, dove NavigationLink
+                    // non vede la navigazione: il tocco passa quindi da selectedFeature.
+                    PageView(pages: modelData.features.map { landmark in
+                        Button {
+                            selectedFeature = landmark
+                        } label: {
+                            FeatureCard(landmark: landmark)
+                        }
+                        .buttonStyle(.plain)
+                    })
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.paper)
 
@@ -46,6 +56,9 @@ struct CategoryHome: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Color.paper)
+            .navigationDestination(item: $selectedFeature) { landmark in
+                LandmarkDetail(landmark: landmark)
+            }
             .navigationTitle("In Primo Piano")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

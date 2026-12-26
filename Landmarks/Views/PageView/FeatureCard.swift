@@ -14,8 +14,14 @@ struct FeatureCard: View {
 
 
     var body: some View {
-        landmark.featureImage?
-            .resizable()
+        // La foto riempie la scheda mantenendo le proporzioni; l'eccesso viene tagliato.
+        Color.paper
+            .overlay {
+                landmark.featureImage?
+                    .resizable()
+                    .scaledToFill()
+            }
+            .clipped()
             .overlay(alignment: .bottom) {
                 PlateCaption(landmark: landmark)
             }
