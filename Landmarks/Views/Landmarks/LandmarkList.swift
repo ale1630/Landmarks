@@ -13,7 +13,7 @@ struct LandmarkList: View {
     
     var filteredLandmarks: [Landmark] {
         modelData.landmarks.filter { landmark in
-            (!showFavoritesOnly || landmark.isFavorite)
+            (!showFavoritesOnly || modelData.isFavorite(landmark))
         }
     }
     
@@ -33,7 +33,7 @@ struct LandmarkList: View {
                     NavigationLink {
                         LandmarkDetail(landmark: landmark)
                     } label: {
-                        LandmarkRow(landmark: landmark)
+                        LandmarkRow(landmark: landmark, isFavorite: modelData.isFavorite(landmark))
                     }
                     .listRowBackground(Color.paper)
                 }

@@ -11,15 +11,9 @@ struct LandmarkDetail: View {
     @Environment(ModelData.self) var modelData
     var landmark: Landmark
     
-    /// Lo stato aggiornato del luogo; se un refresh lo ha rimosso dall'elenco,
-    /// resta mostrata l'ultima versione ricevuta invece di crashare.
-    private var current: Landmark {
-        modelData.landmarks.first(where: { $0.id == landmark.id }) ?? landmark
-    }
-
     private var isFavorite: Binding<Bool> {
         Binding(
-            get: { current.isFavorite },
+            get: { modelData.isFavorite(landmark) },
             set: { modelData.setFavorite($0, for: landmark.id) }
         )
     }
