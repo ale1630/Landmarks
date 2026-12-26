@@ -17,14 +17,18 @@ struct ProfileSummary: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                Text(profile.username)
+                Text(profile.displayName)
                     .font(.atlas(28))
                     .foregroundStyle(.ink)
 
                 Text("Notifiche: \(profile.prefersNotifications ? "On": "Off" )")
                 Text("Foto Stagionale: \(profile.seasonalPhoto.rawValue)")
 
-                Text("Data di nascita: ") + Text(profile.goalDate, style: .date)
+                if let birthDate = profile.goalDate {
+                    Text("Data di nascita: ") + Text(birthDate, style: .date)
+                } else {
+                    Text("Data di nascita: non impostata")
+                }
             }
             .font(.subheadline)
             .foregroundStyle(.inkMuted)

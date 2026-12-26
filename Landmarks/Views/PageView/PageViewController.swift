@@ -33,26 +33,37 @@ struct PageViewController<Page: View>: UIViewControllerRepresentable {
     
     
     func updateUIViewController(_ pageViewController: UIPageViewController, context: Context) {
-            
-            // 1. Quando arrivano i dati da Firebase, ricrea i controller delle pagine
-            if context.coordinator.controllers.count != pages.count {
-                context.coordinator.controllers = pages.map { UIHostingController(rootView: $0) }
+        let coordinator = context.coordinator
+        coordinator.parent = self
+
+        // 1. Allinea i controller alle pagine: nuovi se cambia il numero, altrimenti aggiorna i contenuti
+        if coordinator.controllers.count != pages.count {
+            coordinator.controllers = pages.map { UIHostingController(rootView: $0) }
+        } else {
+            for (controller, page) in zip(coordinator.controllers, pages) {
+                controller.rootView = page
             }
-            
-            // 2. Controllo di sicurezza: se la lista è vuota o l'indice è fuori limite, fermati qui
-            guard !context.coordinator.controllers.isEmpty, currentPage < context.coordinator.controllers.count else {
-                return
-            }
-            
-            // 3. Tutto ok, mostra la pagina
-            pageViewController.setViewControllers(
-                [context.coordinator.controllers[currentPage]], direction: .forward, animated: true)
         }
+
+        // 2. Se la lista è vuota o l'indice è fuori limite, fermati qui
+        guard coordinator.controllers.indices.contains(currentPage) else { return }
+
+        // 3. Cambia pagina solo se non è già quella visibile
+        let target = coordinator.controllers[currentPage]
+        let visible = pageViewController.viewControllers?.first
+        guard visible !== target else { return }
+
+        let visibleIndex = coordinator.controllers.firstIndex { $0 === visible }
+        pageViewController.setViewControllers(
+            [target],
+            direction: currentPage < (visibleIndex ?? 0) ? .reverse : .forward,
+            animated: visibleIndex != nil)
+    }
     
     
     class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: PageViewController
-        var controllers = [UIViewController]()
+        var controllers = [UIHostingController<Page>]()
         
         
         init(_ pageViewController: PageViewController) {
@@ -65,7 +76,8 @@ struct PageViewController<Page: View>: UIViewControllerRepresentable {
             _ pageViewController: UIPageViewController,
             viewControllerBefore viewController: UIViewController) -> UIViewController?
         {
-            guard let index = controllers.firstIndex(of: viewController) else {
+            guard controllers.count > 1,
+                  let index = controllers.firstIndex(where: { $0 === viewController }) else {
                 return nil
             }
             if index == 0 {
@@ -79,7 +91,8 @@ struct PageViewController<Page: View>: UIViewControllerRepresentable {
             _ pageViewController: UIPageViewController,
             viewControllerAfter viewController: UIViewController) -> UIViewController?
         {
-            guard let index = controllers.firstIndex(of: viewController) else {
+            guard controllers.count > 1,
+                  let index = controllers.firstIndex(where: { $0 === viewController }) else {
                 return nil
             }
             if index + 1 == controllers.count {
@@ -96,7 +109,7 @@ struct PageViewController<Page: View>: UIViewControllerRepresentable {
             transitionCompleted completed: Bool) {
                 if completed,
                    let visibleViewController = pageViewController.viewControllers?.first,
-                   let index = controllers.firstIndex(of: visibleViewController) {
+                   let index = controllers.firstIndex(where: { $0 === visibleViewController }) {
                     parent.currentPage = index
                 }
             }

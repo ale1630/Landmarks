@@ -47,9 +47,29 @@ struct ProfileEditor: View {
             .foregroundStyle(.ink)
             .listRowBackground(Color.paper)
 
-            DatePicker(selection: $profile.goalDate, in: dateRange, displayedComponents: .date){
-                Text("Data di nascita")
-                    .foregroundStyle(.ink)
+            Group {
+                if let birthDate = profile.goalDate {
+                    DatePicker(
+                        selection: Binding(
+                            get: { birthDate },
+                            set: { profile.goalDate = $0 }
+                        ),
+                        in: dateRange,
+                        displayedComponents: .date
+                    ) {
+                        Text("Data di nascita")
+                            .foregroundStyle(.ink)
+                    }
+                } else {
+                    HStack {
+                        Text("Data di nascita")
+                            .foregroundStyle(.ink)
+                        Spacer()
+                        Button("Imposta") { profile.goalDate = Date() }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(Color.accentColor)
+                    }
+                }
             }
             .tint(.accentColor)
             .listRowBackground(Color.paper)
