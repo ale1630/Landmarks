@@ -61,6 +61,20 @@ struct LandmarkDetail: View {
                     .font(.system(.body, design: .serif))
                     .lineSpacing(5)
                     .foregroundStyle(.ink)
+
+                if let credit = landmark.photoCredit {
+                    HairlineRule()
+                    Group {
+                        if let url = URL(string: credit.source) {
+                            Link(destination: url) { Text(credit.caption) }
+                        } else {
+                            Text(credit.caption)
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.inkMuted)
+                    .multilineTextAlignment(.leading)
+                }
             }
             .padding()
         }
