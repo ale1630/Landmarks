@@ -12,6 +12,18 @@ struct LandmarkList: View {
     @State private var showFavoritesOnly = false
     @State private var category: Landmark.Category?
     @State private var searchText = ""
+    // Tenere qui la selezione fa restare aperto il luogo quando
+    // l'iPhone Duo si apre o si chiude e le colonne cambiano.
+    @State private var selectedID: Landmark.ID?
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var selectedLandmark: Landmark? {
+        modelData.landmarks.first { $0.id == selectedID }
+    }
+
+    private func isHighlighted(_ landmark: Landmark) -> Bool {
+        horizontalSizeClass == .regular && landmark.id == selectedID
+    }
     
     var filteredLandmarks: [Landmark] {
         modelData.landmarks.filter { landmark in
@@ -24,7 +36,7 @@ struct LandmarkList: View {
     
     var body: some View {
         NavigationSplitView {
-            List {
+            List(selection: $selectedID) {
                 Toggle(isOn: $showFavoritesOnly) {
                     HStack(spacing: 8) {
                         Image(systemName: "star.fill").foregroundStyle(Color.accentColor)
@@ -55,12 +67,10 @@ struct LandmarkList: View {
                 }
 
                 ForEach(filteredLandmarks) { landmark in
-                    NavigationLink {
-                        LandmarkDetail(landmark: landmark)
-                    } label: {
+                    NavigationLink(value: landmark.id) {
                         LandmarkRow(landmark: landmark, isFavorite: modelData.isFavorite(landmark))
                     }
-                    .listRowBackground(Color.paper)
+                    .listRowBackground(isHighlighted(landmark) ? Color.ink.opacity(0.08) : Color.paper)
                 }
             }
             .listStyle(.plain)
@@ -84,9 +94,14 @@ struct LandmarkList: View {
                 }
             }
         } detail: {
-            Text("Seleziona un punto di interesse")
-                .font(.atlas(17))
-                .foregroundStyle(.inkMuted)
+            if let selectedLandmark {
+                LandmarkDetail(landmark: selectedLandmark)
+                    .id(selectedLandmark.id)
+            } else {
+                Text("Seleziona un punto di interesse")
+                    .font(.atlas(17))
+                    .foregroundStyle(.inkMuted)
+            }
         }
     }
 }

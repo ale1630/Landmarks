@@ -11,12 +11,20 @@ import SwiftUI
 struct PageView<Page: View>: View {
     var pages: [Page]
     @State private var currentPage = 0
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// Dove c'è molta larghezza o poca altezza la foto è più bassa,
+    /// così sotto si vedono ancora le categorie.
+    private var pageRatio: CGFloat {
+        horizontalSizeClass == .regular || verticalSizeClass == .compact ? 21 / 9 : 3 / 2
+    }
     
     
     var body: some View {
         VStack(spacing: 0) {
             PageViewController(pages: pages, currentPage: $currentPage)
-                .aspectRatio(3 / 2, contentMode: .fit)
+                .aspectRatio(pageRatio, contentMode: .fit)
             PageControl(numberOfPages: pages.count, currentPage: $currentPage)
                 .frame(height: 28)
         }

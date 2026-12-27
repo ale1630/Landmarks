@@ -14,7 +14,8 @@ struct CategoryHome: View {
     @State private var selectedFeature: Landmark?
 
     var body: some View {
-        NavigationSplitView {
+        // Una sola colonna: su iPad e iPhone Duo aperto la pagina usa tutta la larghezza.
+        NavigationStack {
             List {
                 if modelData.isLoading {
                     ProgressView("Caricamento dei luoghi…")
@@ -91,8 +92,6 @@ struct CategoryHome: View {
             } message: {
                 Text(modelData.errorMessage ?? "")
             }
-        } detail: {
-            Text("Seleziona un punto di interesse")
         }
     }
 }
