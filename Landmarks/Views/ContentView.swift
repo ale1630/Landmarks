@@ -14,6 +14,7 @@ struct ContentView: View {
     
     enum Tab {
         case featured
+        case map
         case list
     }
     
@@ -22,9 +23,16 @@ struct ContentView: View {
         TabView(selection: $selection) {
             CategoryHome()
                 .tabItem {
-                    Label("In Primo Piano", systemImage: "map")
+                    Label("In Primo Piano", systemImage: "book")
                 }
                 .tag(Tab.featured)
+            
+            
+            LandmarkMap()
+                .tabItem {
+                    Label("Mappa", systemImage: "map")
+                }
+                .tag(Tab.map)
             
             
             LandmarkList()
