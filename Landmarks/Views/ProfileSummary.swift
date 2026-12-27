@@ -38,28 +38,7 @@ struct ProfileSummary: View {
                 VisitedProgress()
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                HairlineRule()
-                    .padding(.vertical, 6)
-
-                VStack(alignment: .leading) {
-                    Text("Badge Vinti")
-                        .font(.atlas(17))
-                        .foregroundStyle(.ink)
-
-                    ScrollView(.horizontal) {
-                        HStack {
-                            HikeBadge(name: "Prima Escursione")
-                            HikeBadge(name: "Giorno della Terra")
-                                .hueRotation(Angle(degrees: 90))
-                            HikeBadge(name: "Decima Escursione")
-                                .grayscale(0.5)
-                                .hueRotation(Angle(degrees: 45))
-                        }
-                        .padding(.bottom)
-                    }
-                }
-            }
+            EarnedBadges()
         }
     }
 }
@@ -108,6 +87,68 @@ struct VisitedProgress: View {
                 .tint(visited == total ? Color.green : Color.accentColor)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Badge calcolati dai luoghi visitati; quelli ancora da vincere sono in grigio.
+struct EarnedBadges: View {
+    @Environment(ModelData.self) private var modelData
+
+    private struct Item: Identifiable {
+        var name: String
+        var isEarned: Bool
+        var hue: Double
+        var id: String { name }
+    }
+
+    private var items: [Item] {
+        let count = modelData.visitedCount
+        let regions = modelData.regionProgress
+        let volcanoes = modelData.landmarks.filter { $0.category == .vulcano }
+        return [
+            Item(name: "Primo luogo", isEarned: count >= 1, hue: 0),
+            Item(name: "10 luoghi", isEarned: count >= 10, hue: 45),
+            Item(
+                name: "Regione completa",
+                isEarned: regions.contains { $0.visited == $0.total },
+                hue: 90
+            ),
+            Item(
+                name: "Tutti i vulcani",
+                isEarned: !volcanoes.isEmpty && volcanoes.allSatisfy(modelData.isVisited),
+                hue: 150
+            ),
+            Item(
+                name: "Ogni regione",
+                isEarned: !regions.isEmpty && regions.allSatisfy { $0.visited > 0 },
+                hue: 220
+            )
+        ]
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HairlineRule()
+                .padding(.vertical, 6)
+
+            Text("Badge")
+                .font(.atlas(17))
+                .foregroundStyle(.ink)
+
+            ScrollView(.horizontal) {
+                HStack {
+                    ForEach(items) { item in
+                        HikeBadge(name: item.name)
+                            .hueRotation(.degrees(item.hue))
+                            .grayscale(item.isEarned ? 0 : 1)
+                            .opacity(item.isEarned ? 1 : 0.35)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Badge \(item.name), \(item.isEarned ? "vinto" : "da vincere")")
+                    }
+                }
+                .padding(.bottom)
+            }
+        }
     }
 }
 

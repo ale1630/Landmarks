@@ -11,7 +11,16 @@ struct LandmarkRow: View {
     var landmark: Landmark
     var isFavorite = false
     var isVisited = false
+    /// Distanza in metri, se nota.
+    var distance: Double?
     
+    private var subtitle: String {
+        guard let distance else { return landmark.state }
+        let formatted = Measurement(value: distance, unit: UnitLength.meters)
+            .formatted(.measurement(width: .abbreviated, usage: .road))
+        return "\(landmark.state) · \(formatted)"
+    }
+
     var body: some View {
         HStack(spacing: 14) {
             LandmarkPhoto(landmark: landmark)
@@ -22,7 +31,7 @@ struct LandmarkRow: View {
                 Text(landmark.name)
                     .font(.atlas(17))
                     .foregroundStyle(.ink)
-                Text(landmark.state)
+                Text(subtitle)
                     .font(.caption)
                     .foregroundStyle(.inkMuted)
             }

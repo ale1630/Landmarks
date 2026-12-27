@@ -12,6 +12,14 @@ struct LandmarkList: View {
     @State private var showFavoritesOnly = false
     @State private var category: Landmark.Category?
     @State private var searchText = ""
+    @State private var order = Order.name
+    @State private var locationProvider = LocationProvider()
+
+    private enum Order: String, CaseIterable {
+        case name = "Nome"
+        case distance = "Distanza"
+    }
+
     // Tenere qui la selezione fa restare aperto il luogo quando
     // l'iPhone Duo si apre o si chiude e le colonne cambiano.
     @State private var selectedID: Landmark.ID?
@@ -25,13 +33,29 @@ struct LandmarkList: View {
         horizontalSizeClass == .regular && landmark.id == selectedID
     }
     
+    private var locationMessage: String? {
+        switch locationProvider.status {
+        case .idle: nil
+        case .searching: "Cerco la tua posizione…"
+        case .denied: "Per vedere le distanze consenti la posizione in Impostazioni > Privacy e sicurezza > Localizzazione."
+        case .failed: "Posizione non disponibile. Riprova tra poco."
+        }
+    }
+
     var filteredLandmarks: [Landmark] {
         modelData.landmarks.filter { landmark in
             (!showFavoritesOnly || modelData.isFavorite(landmark))
                 && (category == nil || landmark.category == category)
                 && landmark.matches(searchText)
         }
-        .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        .sorted { first, second in
+            if order == .distance,
+               let firstDistance = locationProvider.distance(to: first),
+               let secondDistance = locationProvider.distance(to: second) {
+                return firstDistance < secondDistance
+            }
+            return first.name.localizedStandardCompare(second.name) == .orderedAscending
+        }
     }
     
     var body: some View {
@@ -56,6 +80,21 @@ struct LandmarkList: View {
                 .foregroundStyle(.ink)
                 .listRowBackground(Color.paper)
 
+                Picker("Ordina per", selection: $order) {
+                    ForEach(Order.allCases, id: \.self) { order in
+                        Text(order.rawValue).tag(order)
+                    }
+                }
+                .foregroundStyle(.ink)
+                .listRowBackground(Color.paper)
+
+                if order == .distance, let locationMessage {
+                    Text(locationMessage)
+                        .font(.caption)
+                        .foregroundStyle(.inkMuted)
+                        .listRowBackground(Color.paper)
+                }
+
                 if filteredLandmarks.isEmpty {
                     ContentUnavailableView(
                         "Nessun luogo trovato",
@@ -71,7 +110,8 @@ struct LandmarkList: View {
                         LandmarkRow(
                             landmark: landmark,
                             isFavorite: modelData.isFavorite(landmark),
-                            isVisited: modelData.isVisited(landmark)
+                            isVisited: modelData.isVisited(landmark),
+                            distance: order == .distance ? locationProvider.distance(to: landmark) : nil
                         )
                     }
                     .listRowBackground(isHighlighted(landmark) ? Color.ink.opacity(0.08) : Color.paper)
@@ -88,6 +128,9 @@ struct LandmarkList: View {
                 prompt: "Cerca un luogo o una regione"
             )
             .autocorrectionDisabled()
+            .onChange(of: order) {
+                if order == .distance { locationProvider.requestLocation() }
+            }
             .navigationTitle("Punti di Interesse")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
