@@ -74,7 +74,7 @@ struct LandmarkMap: View {
                     systemImage: landmark.category.symbolName,
                     coordinate: landmark.locationCoordinate
                 )
-                .tint(Color.accentColor)
+                .tint(modelData.isVisited(landmark) ? Color.green : Color.accentColor)
                 .tag(landmark.id)
             }
         }
@@ -107,7 +107,11 @@ struct LandmarkMap: View {
             showingDetail = true
         } label: {
             HStack(spacing: 12) {
-                LandmarkRow(landmark: landmark, isFavorite: modelData.isFavorite(landmark))
+                LandmarkRow(
+                    landmark: landmark,
+                    isFavorite: modelData.isFavorite(landmark),
+                    isVisited: modelData.isVisited(landmark)
+                )
                 Image(systemName: "chevron.right")
                     .font(.caption)
                     .foregroundStyle(.inkMuted)

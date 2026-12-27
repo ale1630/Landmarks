@@ -20,6 +20,13 @@ struct LandmarkDetail: View {
         )
     }
 
+    private var isVisited: Binding<Bool> {
+        Binding(
+            get: { modelData.isVisited(landmark) },
+            set: { modelData.setVisited($0, for: landmark.id) }
+        )
+    }
+
     // Lo spazio della vista, non il tipo di dispositivo: vale anche per
     // iPad, Split View e iPhone Duo aperto o chiuso.
     @State private var size = CGSize.zero
@@ -111,6 +118,8 @@ struct LandmarkDetail: View {
             }
             .font(.caption)
             .foregroundStyle(.inkMuted)
+
+            VisitedButton(isSet: isVisited)
 
             HairlineRule()
 

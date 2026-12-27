@@ -9,6 +9,7 @@ class ModelData {
     var landmarks: [Landmark] = []
     var profile = Profile.default
     private(set) var favoriteIDs: Set<Int> = []
+    private(set) var visitedIDs: Set<Int> = []
     var isLoading = false
     var errorMessage: String? = nil
 
@@ -33,6 +34,7 @@ class ModelData {
         loadFromCache()
         loadProfileFromCache()
         favoriteIDs = Set(savedFavoriteIDs ?? [])
+        visitedIDs = Set(savedVisitedIDs ?? [])
     }
 
     // MARK: - Cache locale (SwiftData)
@@ -111,26 +113,27 @@ class ModelData {
         return Firestore.firestore().collection("profiles").document(uid)
     }
 
-    private var favoritesDocument: DocumentReference? {
+    /// Preferiti (`ids`) e luoghi visitati (`visited`) dell'utente.
+    private var placesDocument: DocumentReference? {
         guard let uid = Auth.auth().currentUser?.uid else { return nil }
         return Firestore.firestore().collection("favorites").document(uid)
     }
 
-    /// Accede in modo anonimo (l'accesso persiste tra gli avvii) e scarica profilo e preferiti.
+    /// Accede in modo anonimo (l'accesso persiste tra gli avvii) e scarica profilo, preferiti e luoghi visitati.
     func connectUser() {
         if Auth.auth().currentUser != nil {
             fetchProfile()
-            fetchFavorites()
+            fetchPlaces()
             return
         }
         Auth.auth().signInAnonymously { _, error in
             if let error {
-                // Profilo e preferiti restano comunque salvati sul dispositivo.
+                // Profilo, preferiti e luoghi visitati restano comunque salvati sul dispositivo.
                 print("Accesso anonimo non riuscito: \(error.localizedDescription)")
                 return
             }
             self.fetchProfile()
-            self.fetchFavorites()
+            self.fetchPlaces()
         }
     }
 
@@ -235,31 +238,91 @@ class ModelData {
             favoriteIDs.remove(id)
         }
         saveFavoritesLocally()
-        syncFavoritesToFirestore()
+        syncPlacesToFirestore()
     }
 
-    /// L'utente anonimo corrisponde a un solo dispositivo, quindi i preferiti locali
+    // MARK: - Luoghi visitati (per utente)
+
+    private static let visitedKey = "visitedIDs"
+
+    /// `nil` se su questo dispositivo non è mai stato segnato né scaricato un luogo visitato.
+    private var savedVisitedIDs: [Int]? {
+        UserDefaults.standard.array(forKey: Self.visitedKey) as? [Int]
+    }
+
+    private func saveVisitedLocally() {
+        UserDefaults.standard.set(visitedIDs.sorted(), forKey: Self.visitedKey)
+    }
+
+    func isVisited(_ landmark: Landmark) -> Bool {
+        visitedIDs.contains(landmark.id)
+    }
+
+    func setVisited(_ isVisited: Bool, for id: Int) {
+        if isVisited {
+            visitedIDs.insert(id)
+        } else {
+            visitedIDs.remove(id)
+        }
+        saveVisitedLocally()
+        syncPlacesToFirestore()
+    }
+
+    struct RegionProgress: Identifiable {
+        var name: String
+        var visited: Int
+        var total: Int
+        var id: String { name }
+    }
+
+    var visitedCount: Int { landmarks.filter(isVisited).count }
+
+    /// Prima le regioni con più luoghi visitati, poi in ordine alfabetico.
+    var regionProgress: [RegionProgress] {
+        Dictionary(grouping: landmarks, by: \.state)
+            .map { RegionProgress(name: $0.key, visited: $0.value.filter(isVisited).count, total: $0.value.count) }
+            .sorted {
+                $0.visited != $1.visited
+                    ? $0.visited > $1.visited
+                    : $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+    }
+
+    // MARK: - Sincronizzazione di preferiti e visitati
+
+    /// L'utente anonimo corrisponde a un solo dispositivo, quindi i dati locali
     /// hanno la precedenza; quelli remoti servono solo se in locale non c'è nulla
     /// (per esempio dopo una reinstallazione).
-    private func fetchFavorites() {
-        favoritesDocument?.getDocument { snapshot, error in
+    private func fetchPlaces() {
+        placesDocument?.getDocument { snapshot, error in
             guard error == nil, let snapshot else { return }
-            let remote = snapshot.data()?["ids"] as? [Int]
+            let remoteFavorites = snapshot.data()?["ids"] as? [Int]
+            let remoteVisited = snapshot.data()?["visited"] as? [Int]
 
-            if let local = self.savedFavoriteIDs {
-                if Set(local) != Set(remote ?? []) { self.syncFavoritesToFirestore() }
-            } else if let remote {
-                self.favoriteIDs = Set(remote)
+            if self.savedFavoriteIDs == nil, let remoteFavorites {
+                self.favoriteIDs = Set(remoteFavorites)
                 self.saveFavoritesLocally()
+            }
+            if self.savedVisitedIDs == nil, let remoteVisited {
+                self.visitedIDs = Set(remoteVisited)
+                self.saveVisitedLocally()
+            }
+            if self.favoriteIDs != Set(remoteFavorites ?? []) || self.visitedIDs != Set(remoteVisited ?? []) {
+                self.syncPlacesToFirestore()
             }
         }
     }
 
-    /// Se fallisce, i preferiti restano sul dispositivo e si riprova al prossimo avvio.
-    private func syncFavoritesToFirestore() {
-        favoritesDocument?.setData(["ids": favoriteIDs.sorted()]) { error in
+    /// Se fallisce, i dati restano sul dispositivo e si riprova al prossimo avvio.
+    private func syncPlacesToFirestore() {
+        // Solo i campi già noti al dispositivo: quelli non ancora scaricati
+        // non vanno sovrascritti con un elenco vuoto.
+        var fields: [String: Any] = [:]
+        if let ids = savedFavoriteIDs { fields["ids"] = ids }
+        if let ids = savedVisitedIDs { fields["visited"] = ids }
+        placesDocument?.setData(fields, merge: true) { error in
             if let error {
-                print("Preferiti non sincronizzati: \(error.localizedDescription)")
+                print("Preferiti e visitati non sincronizzati: \(error.localizedDescription)")
             }
         }
     }

@@ -34,6 +34,10 @@ struct ProfileSummary: View {
             .foregroundStyle(.inkMuted)
             .frame(maxWidth: .infinity, alignment: .leading)
 
+            if !modelData.landmarks.isEmpty {
+                VisitedProgress()
+            }
+
             VStack(alignment: .leading, spacing: 10) {
                 HairlineRule()
                     .padding(.vertical, 6)
@@ -60,6 +64,52 @@ struct ProfileSummary: View {
     }
 }
 
+
+/// Quanti luoghi sono stati visitati, in totale e regione per regione.
+struct VisitedProgress: View {
+    @Environment(ModelData.self) private var modelData
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HairlineRule()
+                .padding(.vertical, 6)
+
+            row(
+                "Luoghi visitati",
+                visited: modelData.visitedCount,
+                total: modelData.landmarks.count,
+                font: .atlas(17)
+            )
+
+            if modelData.visitedCount == 0 {
+                Text("Apri un luogo e tocca \"Segna come visitato\".")
+                    .font(.caption)
+                    .foregroundStyle(.inkMuted)
+            }
+
+            ForEach(modelData.regionProgress) { region in
+                row(region.name, visited: region.visited, total: region.total, font: .subheadline)
+            }
+        }
+    }
+
+    private func row(_ name: String, visited: Int, total: Int, font: Font) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(name)
+                    .font(font)
+                    .foregroundStyle(.ink)
+                Spacer()
+                Text("\(visited) su \(total)")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.inkMuted)
+            }
+            ProgressView(value: Double(visited), total: Double(total))
+                .tint(visited == total ? Color.green : Color.accentColor)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
 
 #Preview {
     ProfileSummary(profile: Profile.default)

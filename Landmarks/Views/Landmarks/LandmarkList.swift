@@ -68,7 +68,11 @@ struct LandmarkList: View {
 
                 ForEach(filteredLandmarks) { landmark in
                     NavigationLink(value: landmark.id) {
-                        LandmarkRow(landmark: landmark, isFavorite: modelData.isFavorite(landmark))
+                        LandmarkRow(
+                            landmark: landmark,
+                            isFavorite: modelData.isFavorite(landmark),
+                            isVisited: modelData.isVisited(landmark)
+                        )
                     }
                     .listRowBackground(isHighlighted(landmark) ? Color.ink.opacity(0.08) : Color.paper)
                 }
