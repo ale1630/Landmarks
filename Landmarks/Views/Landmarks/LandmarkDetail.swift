@@ -10,6 +10,8 @@ import SwiftUI
 struct LandmarkDetail: View {
     @Environment(ModelData.self) var modelData
     var landmark: Landmark
+    /// `false` quando la scheda è già accanto a una mappa.
+    var showsMap = true
     
     private var isFavorite: Binding<Bool> {
         Binding(
@@ -21,6 +23,7 @@ struct LandmarkDetail: View {
     // Lo spazio della vista, non il tipo di dispositivo: vale anche per
     // iPad, Split View e iPhone Duo aperto o chiuso.
     @State private var size = CGSize.zero
+    @State private var leadingHalf: CGFloat = 0
 
     private var isWide: Bool { size.width >= 700 }
 
@@ -31,18 +34,19 @@ struct LandmarkDetail: View {
 
     var body: some View {
         ScrollView {
-            // Due metà uguali: su iPhone Duo piegato la cerniera cade fra le colonne.
             let layout = isWide
                 ? AnyLayout(HStackLayout(alignment: .top, spacing: 0))
                 : AnyLayout(VStackLayout(spacing: 0))
             layout {
                 header
-                    .frame(maxWidth: .infinity)
+                    .frame(width: isWide ? leadingHalf : nil)
+                    .frame(maxWidth: isWide ? nil : .infinity)
                 information
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.leadingHalfWidth } action: { leadingHalf = $0 }
         .background(Color.paper)
         .navigationTitle(landmark.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -68,12 +72,17 @@ struct LandmarkDetail: View {
 
     private var header: some View {
         VStack(spacing: 0) {
-            MapView(coordinate: landmark.locationCoordinate, title: landmark.name)
-                .frame(height: mapHeight)
+            if showsMap {
+                MapView(coordinate: landmark.locationCoordinate, title: landmark.name)
+                    .frame(height: mapHeight)
 
-            CircleImage(landmark: landmark)
-                .offset(y: -130)
-                .padding(.bottom, -130)
+                CircleImage(landmark: landmark)
+                    .offset(y: -130)
+                    .padding(.bottom, -130)
+            } else {
+                CircleImage(landmark: landmark)
+                    .padding(.top, 20)
+            }
         }
     }
 
@@ -126,6 +135,16 @@ struct LandmarkDetail: View {
             }
         }
         .padding()
+    }
+}
+
+extension GeometryProxy {
+    /// Larghezza della colonna sinistra che finisce a metà schermo, dove
+    /// l'iPhone Duo ha la cerniera. I margini di sistema possono stare su un
+    /// lato solo, quindi non basta dividere in due lo spazio della vista.
+    var leadingHalfWidth: CGFloat {
+        let fullWidth = size.width + safeAreaInsets.leading + safeAreaInsets.trailing
+        return max(0, fullWidth / 2 - safeAreaInsets.leading)
     }
 }
 

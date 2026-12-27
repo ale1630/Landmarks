@@ -11,6 +11,7 @@ struct LandmarkMap: View {
     @State private var category: Landmark.Category?
     @State private var selectedID: Landmark.ID?
     @State private var showingDetail = false
+    @State private var leadingHalf: CGFloat = 0
 
     private static let italy = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 41.8, longitude: 12.6),
@@ -40,10 +41,11 @@ struct LandmarkMap: View {
                         }
                     }
             }
+            .frame(width: isWide && selectedLandmark != nil && leadingHalf > 0 ? leadingHalf : nil)
 
             if isWide, let selectedLandmark {
                 NavigationStack {
-                    LandmarkDetail(landmark: selectedLandmark)
+                    LandmarkDetail(landmark: selectedLandmark, showsMap: false)
                         .id(selectedLandmark.id)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
@@ -54,6 +56,7 @@ struct LandmarkMap: View {
                 }
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.leadingHalfWidth } action: { leadingHalf = $0 }
         .onChange(of: isWide) { _, isWide in
             // Aprendo o chiudendo l'iPhone Duo il luogo scelto resta visibile.
             showingDetail = !isWide && selectedLandmark != nil
