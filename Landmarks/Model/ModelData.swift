@@ -263,41 +263,4 @@ class ModelData {
             }
         }
     }
-
-    // MARK: - Seed (usare solo al primo avvio)
-    // firestore.rules vieta all'app di scrivere i luoghi: per usare il seed bisogna
-    // consentire temporaneamente la scrittura su "landmarks" e poi ripristinare le regole.
-
-    func uploadJSONToFirestore() {
-        let db = Firestore.firestore()
-        let localLandmarks: [Landmark] = load("landmarkData.json")
-
-        for landmark in localLandmarks {
-            do {
-                try db.collection("landmarks").document(String(landmark.id)).setData(from: landmark)
-                print("✅ Caricato con successo: \(landmark.name)")
-            } catch {
-                print("❌ Errore nel caricamento di \(landmark.name): \(error.localizedDescription)")
-            }
-        }
-    }
-}
-
-func load<T: Decodable>(_ filename: String) -> T {
-    let data: Data
-
-    guard let file = Bundle.main.url(forResource: filename, withExtension: nil)
-    else { fatalError("Couldn't find \(filename) in main bundle.") }
-
-    do {
-        data = try Data(contentsOf: file)
-    } catch {
-        fatalError("Couldn't load \(filename) from main bundle:\n\(error)")
-    }
-
-    do {
-        return try JSONDecoder().decode(T.self, from: data)
-    } catch {
-        fatalError("Couldn't parse \(filename) as \(T.self):\n\(error)")
-    }
 }

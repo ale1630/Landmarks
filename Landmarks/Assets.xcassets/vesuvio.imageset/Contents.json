@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "vesuvio.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "vesuvio.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

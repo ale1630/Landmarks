@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "monteBianco.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "monteBianco.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

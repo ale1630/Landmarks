@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "venezia_feature.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "venezia_feature.jpeg",
       "idiom" : "universal",
       "scale" : "2x"
     },

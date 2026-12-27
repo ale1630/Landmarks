@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "etna.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "etna.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

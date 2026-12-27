@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "bolsena.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "bolsena.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

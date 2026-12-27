@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "trasimeno.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "trasimeno.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

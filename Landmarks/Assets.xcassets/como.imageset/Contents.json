@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "como.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "como.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

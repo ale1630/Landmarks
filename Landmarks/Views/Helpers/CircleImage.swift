@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct CircleImage: View {
-    var image: Image
+    var landmark: Landmark
     
     var body: some View {
-        image
+        LandmarkPhoto(landmark: landmark)
+            .frame(width: 250, height: 250)
             .clipShape(Circle())
             .overlay {
                 Circle().stroke(.paper, lineWidth: 4)
@@ -20,6 +21,42 @@ struct CircleImage: View {
     }
 }
 
+/// La foto del luogo, che riempie lo spazio disponibile; se manca,
+/// il simbolo della categoria su carta.
+struct LandmarkPhoto: View {
+    var landmark: Landmark
+
+    var body: some View {
+        Color.paper
+            .overlay {
+                if let image = landmark.image {
+                    image
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    placeholder
+                }
+            }
+            .clipped()
+    }
+
+    private var placeholder: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.ink.opacity(0.08)
+                Image(systemName: landmark.category.symbolName)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(.inkMuted)
+                    .frame(width: geometry.size.width * 0.4, height: geometry.size.height * 0.4)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 #Preview {
-    CircleImage(image: Image("turtlerock"))
+    if let landmark = ModelData().landmarks.first {
+        CircleImage(landmark: landmark)
+    }
 }

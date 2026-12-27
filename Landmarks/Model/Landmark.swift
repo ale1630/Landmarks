@@ -24,11 +24,34 @@ struct Landmark: Hashable, Codable, Identifiable {
         case montagna = "Montagne"
         case vulcano = "Vulcani"
         case lago = "Laghi"
+
+        var symbolName: String {
+            switch self {
+            case .city: "building.2"
+            case .fiume: "water.waves"
+            case .montagna: "mountain.2"
+            case .vulcano: "flame"
+            case .lago: "drop"
+            }
+        }
     }
     
+    /// Autore, licenza e pagina originale della foto, quando vanno citati.
+    var photoCredit: PhotoCredit?
+    /// Come `photoCredit`, per la foto grande dei luoghi in evidenza.
+    var featurePhotoCredit: PhotoCredit?
+    struct PhotoCredit: Hashable, Codable {
+        var author: String
+        var license: String
+        var source: String
+
+        var caption: String { "\(author), \(license), ritagliata. Wikimedia Commons" }
+    }
+
     private var imageName: String
-    var image: Image {
-        Image(imageName)
+    /// `nil` se negli asset non c'è (ancora) una foto con questo nome.
+    var image: Image? {
+        UIImage(named: imageName).map { Image(uiImage: $0) }
     }
     
     var featureImage: Image? {
@@ -50,6 +73,15 @@ struct Landmark: Hashable, Codable, Identifiable {
             return "\(degrees)°\(String(format: "%02d", minutes))′ \(value >= 0 ? positive : negative)"
         }
         return "\(dms(coordinates.latitude, "N", "S"))  \(dms(coordinates.longitude, "E", "O"))"
+    }
+
+    /// Ogni parola cercata deve comparire in nome, regione, didascalia o categoria,
+    /// senza distinguere maiuscole e accenti.
+    func matches(_ query: String) -> Bool {
+        let fields = [name, state, park, category.rawValue]
+        return query.split(whereSeparator: \.isWhitespace).allSatisfy { word in
+            fields.contains { $0.localizedStandardContains(word) }
+        }
     }
 
     struct Coordinates: Hashable, Codable {

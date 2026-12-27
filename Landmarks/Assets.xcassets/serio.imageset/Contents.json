@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "serio.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "serio.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

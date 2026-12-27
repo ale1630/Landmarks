@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "maggiore.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "maggiore.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

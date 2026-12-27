@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "cervino.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "cervino.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
