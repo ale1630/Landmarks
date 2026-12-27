@@ -39,6 +39,8 @@ struct ProfileSummary: View {
             }
 
             EarnedBadges()
+
+            AccountSection()
         }
     }
 }
