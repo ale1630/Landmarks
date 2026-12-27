@@ -38,12 +38,14 @@ struct Landmark: Hashable, Codable, Identifiable {
     
     /// Autore, licenza e pagina originale della foto, quando vanno citati.
     var photoCredit: PhotoCredit?
+    /// Come `photoCredit`, per la foto grande dei luoghi in evidenza.
+    var featurePhotoCredit: PhotoCredit?
     struct PhotoCredit: Hashable, Codable {
         var author: String
         var license: String
         var source: String
 
-        var caption: String { "Foto: \(author), \(license), ritagliata. Wikimedia Commons" }
+        var caption: String { "\(author), \(license), ritagliata. Wikimedia Commons" }
     }
 
     private var imageName: String

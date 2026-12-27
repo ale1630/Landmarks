@@ -62,18 +62,16 @@ struct LandmarkDetail: View {
                     .lineSpacing(5)
                     .foregroundStyle(.ink)
 
-                if let credit = landmark.photoCredit {
+                if landmark.photoCredit != nil || landmark.featurePhotoCredit != nil {
                     HairlineRule()
-                    Group {
-                        if let url = URL(string: credit.source) {
-                            Link(destination: url) { Text(credit.caption) }
-                        } else {
-                            Text(credit.caption)
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let credit = landmark.photoCredit {
+                            PhotoCreditLink(label: "Foto", credit: credit)
+                        }
+                        if let credit = landmark.featurePhotoCredit {
+                            PhotoCreditLink(label: "Foto in evidenza", credit: credit)
                         }
                     }
-                    .font(.caption)
-                    .foregroundStyle(.inkMuted)
-                    .multilineTextAlignment(.leading)
                 }
             }
             .padding()
@@ -99,6 +97,27 @@ struct LandmarkDetail: View {
         } message: {
             Text(modelData.errorMessage ?? "")
         }
+    }
+}
+
+/// Autore e licenza di una foto, con il link alla pagina originale.
+private struct PhotoCreditLink: View {
+    var label: String
+    var credit: Landmark.PhotoCredit
+
+    private var text: String { "\(label): \(credit.caption)" }
+
+    var body: some View {
+        Group {
+            if let url = URL(string: credit.source) {
+                Link(destination: url) { Text(text) }
+            } else {
+                Text(text)
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.inkMuted)
+        .multilineTextAlignment(.leading)
     }
 }
 
