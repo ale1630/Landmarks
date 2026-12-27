@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "milano.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "milano.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

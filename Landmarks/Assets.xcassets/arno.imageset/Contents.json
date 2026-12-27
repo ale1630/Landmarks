@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "arno.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "arno.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

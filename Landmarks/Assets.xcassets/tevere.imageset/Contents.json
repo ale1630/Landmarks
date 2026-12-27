@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "tevere.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "tevere.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

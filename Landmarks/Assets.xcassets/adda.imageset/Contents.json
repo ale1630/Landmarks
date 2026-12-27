@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "adda.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "adda.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

@@ -62,13 +62,13 @@ struct LandmarkDetail: View {
                     .lineSpacing(5)
                     .foregroundStyle(.ink)
 
-                if landmark.photoCredit != nil || landmark.featurePhotoCredit != nil {
+                if landmark.photoCredit != nil || landmark.isFeatured {
                     HairlineRule()
                     VStack(alignment: .leading, spacing: 6) {
                         if let credit = landmark.photoCredit {
                             PhotoCreditLink(label: "Foto", credit: credit)
                         }
-                        if let credit = landmark.featurePhotoCredit {
+                        if landmark.isFeatured, let credit = landmark.featurePhotoCredit {
                             PhotoCreditLink(label: "Foto in evidenza", credit: credit)
                         }
                     }

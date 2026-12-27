@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "garda.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "garda.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

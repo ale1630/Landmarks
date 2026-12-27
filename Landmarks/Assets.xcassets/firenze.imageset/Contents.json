@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "firenze.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "firenze.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

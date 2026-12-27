@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "granSasso.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "granSasso.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

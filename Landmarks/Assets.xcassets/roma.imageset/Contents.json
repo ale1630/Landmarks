@@ -1,11 +1,11 @@
 {
   "images" : [
     {
+      "filename" : "roma.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "roma.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

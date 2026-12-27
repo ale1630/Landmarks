@@ -12,7 +12,17 @@
             "latitude": 45.444631174459474
         },
         "description": "Milano è un comune italiano di 1.370.623 abitanti, capoluogo della regione Lombardia e dell'omonima città metropolitana, centro di una delle più popolose aree metropolitane d'Europa; è inoltre il secondo comune più popoloso d'Italia (dopo Roma) e rientra tra le venti città più grandi e popolose dell'intera Europa. \nFondata intorno al 590 a.C. da una tribù celtica facente parte del gruppo degli Insubri e appartenente alla cultura di Golasecca, fu conquistata dagli antichi Romani nel 222 a.C. Con il passare dei secoli, Mediolanum accrebbe la sua importanza sino a divenire capitale dell'Impero romano d'Occidente; nel 313 d.C. fu promulgato l'editto di Milano, che concesse a tutti i cittadini, quindi anche ai cristiani, la libertà di culto. \nDal XII fino al XVI secolo, Milano fu una delle più grandi città europee e un importante centro commerciale, divenendo così capitale del Ducato di Milano, che fu una delle maggiori forze politiche, artistiche e della moda nel Rinascimento. All'inizio del XVI secolo, però, perse l'indipendenza a favore dell'Impero spagnolo per poi passare, quasi due secoli dopo, sotto la corona austriaca: grazie alle politiche asburgiche, Milano divenne uno dei principali centri dell'illuminismo italiano. \nCapitale del Regno d'Italia napoleonico, dopo la Restaurazione fu tra i più attivi centri del Risorgimento, fino al suo ingresso nel Regno d'Italia sabaudo. Principale centro economico e finanziario della Repubblica Italiana, Milano ne guidò lo sviluppo industriale, costituendo con Torino e Genova il cosiddetto Triangolo industriale, in particolar modo durante gli anni del boom economico, quando la crescita industriale e urbanistica coinvolse anche le città limitrofe, creando la vasta area metropolitana milanese. \nIn ambito culturale, Milano è il principale centro italiano dell'editoria ed è ai vertici del circuito musicale mondiale grazie alla stagione lirica del Teatro alla Scala e alla sua lunga tradizione operistica. È, inoltre, tra i principali poli fieristici europei (con due esposizioni universali ospitate: Expo 1906 e Expo 2015) e del disegno industriale, ed è considerata una delle capitali mondiali della moda. \nMilano è una delle mete del turismo internazionale, infatti figura tra le quaranta città più visitate al mondo, attestandosi seconda in Italia dopo Roma e sesta nell'Unione Europea. Milano è considerata una città globale per il suo notevole impatto economico.",
-        "imageName": "milano"
+        "imageName": "milano",
+        "photoCredit": {
+            "author": "C messier",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Milano_Duomo_2392.jpg"
+        },
+        "featurePhotoCredit": {
+            "author": "Francesco Ungaro",
+            "license": "CC0",
+            "source": "https://commons.wikimedia.org/wiki/File:Milan_skyline_skyscrapers_of_Porta_Nuova_business_district.jpg"
+        }
     },
     {
         "name": "Roma",
@@ -27,7 +37,17 @@
             "latitude": 41.84604601470644
         },
         "description": "Roma è la capitale d'Italia. È il capoluogo dell'omonima città metropolitana e della regione Lazio. Il comune di Roma è dotato di un ordinamento amministrativo speciale, denominato Roma Capitale e disciplinato dalla legge dello Stato. Contando 2.751.125 abitanti, è il comune più popoloso d'Italia e il terzo dell'Unione europea dopo Berlino e Madrid, mentre, con una superficie di 1287,36 km², è il comune più esteso d'Italia, la città più estesa dell'Unione Europea e la quinta città più estesa d'Europa dopo Istanbul, Mosca, Londra e San Pietroburgo. È inoltre il comune europeo con la maggiore superficie di aree verdi. \nFondata secondo la tradizione il 21 aprile 753 a.C. da Romolo (sebbene scavi recenti presso il Lapis niger indichino la presenza di insediamenti già due secoli prima), nel corso dei suoi tre millenni di storia, è stata la prima metropoli dell'Occidente, cuore pulsante di una delle più importanti civiltà antiche, che influenzò la società, la cultura, la lingua, la letteratura, l'arte, l'architettura, l'urbanistica, l'ingegneria civile, la filosofia, la religione, il diritto e i costumi dei secoli successivi. \nLuogo di origine della lingua latina, fu capitale dell'antico Stato romano, che estendeva il suo dominio su tutto il bacino del Mediterraneo e gran parte dell'Europa; poi dello Stato Pontificio, sottoposto al potere temporale dei papi; quindi del Regno d'Italia dal 1871 al 1946, poi della Repubblica Italiana. Per antonomasia è definita l'Urbe, Caput mundi e Città eterna. \nCuore della cristianità cattolica, è l'unica città al mondo a ospitare al proprio interno un intero Stato, l'enclave della Città del Vaticano, cui si aggiunge la sede del Sovrano Militare Ordine di Malta, persona giuridica di diritto internazionale. Il suo centro storico, delimitato dal perimetro delle Mura aureliane, sovrapposizione di testimonianze di quasi tre millenni, è espressione del patrimonio storico, artistico e culturale del mondo occidentale europeo, tanto che, nel 1980, insieme alle proprietà extraterritoriali della Santa Sede nella città, è stato inserito nella lista dei patrimoni dell'umanità dell'UNESCO, provvedimento esteso nel 1990 ai territori compresi all'interno delle Mura gianicolensi. \nNel 2007 il Colosseo, simbolo della città, è stato inserito tra le nuove sette meraviglie del mondo. Luogo di fondazione della Comunità economica europea e dell'Euratom, ospita anche le sedi di tre organizzazioni delle Nazioni Unite: la FAO, il Fondo internazionale per lo sviluppo agricolo (IFAD) e il Programma alimentare mondiale (PAM). Nel 1960 ha ospitato i Giochi olimpici.",
-        "imageName": "roma"
+        "imageName": "roma",
+        "photoCredit": {
+            "author": "Diliff",
+            "license": "CC BY-SA 2.5",
+            "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+        },
+        "featurePhotoCredit": {
+            "author": "Mister No",
+            "license": "CC BY 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Piazza_San_Pietro,_Citt%C3%A0_del_Vaticano_-_panoramio_(1).jpg"
+        }
     },
     {
         "name": "Firenze",
@@ -42,7 +62,17 @@
             "latitude": 43.73747413949428
         },
         "description": "Firenze è un comune italiano di 362.166 abitanti, capoluogo della Toscana e dell'omonima città metropolitana; è il primo comune della regione per popolazione e centro dell'area metropolitana di Firenze-Prato-Pistoia. \nNel Medioevo è stata un importantissimo centro artistico, culturale, commerciale, politico, economico e finanziario; nell'età moderna ha ricoperto il ruolo di capitale del Granducato di Toscana dal 1569 al 1859 che, col governo delle famiglie dei Medici e dei Lorena, divenne uno degli stati più ricchi e moderni d'Italia. \nLe varie vicissitudini politiche, la potenza finanziaria e mercantile e le influenze in ogni campo della cultura hanno fatto della città un crocevia fondamentale della storia italiana ed europea. Nel 1865 Firenze fu proclamata capitale del Regno d'Italia (seconda, dopo Torino), mantenendo questo status fino al 1871, anno che segna la fine del Risorgimento e il passaggio del testimone a Roma. \nImportante centro universitario e patrimonio dell'umanità UNESCO (il centro storico, dal 1982), è considerata luogo d'origine del Rinascimento – la consapevolezza di una nuova era moderna dopo il Medioevo, periodo di cambiamento e 'rinascita' culturale e scientifica – e della lingua italiana, grazie al volgare fiorentino usato nella letteratura. \nNel 1986 fu nominata città europea della cultura. È universalmente riconosciuta come una delle capitali mondiali dell'arte e dell'architettura, nonché visitatissima destinazione turistica internazionale, grazie ai suoi numerosi monumenti e musei. \nDi inestimabile valore i lasciti artistici, letterari e scientifici di alcuni suoi cittadini illustri, veri geni del passato, quali Dante, Petrarca e Boccaccio in campo letterario; Giotto, Brunelleschi, Donatello, Botticelli, Leonardo da Vinci e Michelangelo nelle arti figurative; Lorenzo de' Medici e Machiavelli nelle scienze politiche; Amerigo Vespucci e Galileo Galilei nelle scienze geografiche, astronomiche e fisiche.",
-        "imageName": "firenze"
+        "imageName": "firenze",
+        "photoCredit": {
+            "author": "Teo Pollastrini",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore.jpg"
+        },
+        "featurePhotoCredit": {
+            "author": "Christoph Radtke",
+            "license": "CC BY 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Altstadt_(vom_Piazzale_Michelangelo.JPG"
+        }
     },
     {
         "name": "Venezia",
@@ -57,7 +87,17 @@
             "latitude": 45.40731673483146
         },
         "description": "Venezia è un comune italiano di 250.073 abitanti, capoluogo dell'omonima città metropolitana e della regione Veneto. Primo comune della regione Veneto per superficie e secondo per popolazione dopo Verona, è tra le primissime città nel mondo per bellezza ed importanza storica, artistica e culturale. \nComprende sia territori insulari sia di terraferma ed è articolato attorno ai due principali centri di Venezia (al centro dell'omonima laguna) e di Mestre (nella terraferma). La città è stata per 1.100 anni la capitale della Serenissima Repubblica di Venezia ed è conosciuta a questo riguardo come la Serenissima, la Dominante e la Regina dell'Adriatico. \nPer le peculiarità urbanistiche e per il suo patrimonio artistico, è universalmente considerata una tra le più belle città del mondo, dichiarata, assieme alla sua laguna, patrimonio dell'umanità dall'UNESCO, che ha contribuito a farne la seconda città italiana dopo Roma con il più alto flusso turistico. Insieme a Cannes e Berlino, è considerata una delle capitali del cinema europeo, grazie alla Mostra internazionale d'arte cinematografica.",
-        "imageName": "venezia"
+        "imageName": "venezia",
+        "photoCredit": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:20110723_Venice_San_Giorgio_Maggiore_5117.jpg"
+        },
+        "featurePhotoCredit": {
+            "author": "Mariordo (Mario Roberto Durán Ortiz)",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_Venice_07_2017_4995.jpg"
+        }
     },
     {
         "name": "Torino",
@@ -72,7 +112,12 @@
             "latitude": 45.03830845997154
         },
         "description": "Torino è un comune italiano di 844.048 abitanti, capoluogo della regione Piemonte e dell'omonima città metropolitana. Quarto comune italiano per popolazione, Torino è il quarto complesso economico-produttivo del Paese (insieme a Milano e Genova componeva il triangolo industriale, centro dell'industrializzazione su larga scala dell'economia italiana alla fine del XIX secolo, e durante gli anni del boom economico) e costituisce uno dei maggiori poli universitari, artistici, turistici, scientifici e culturali d'Italia. \nNel suo territorio sono inoltre presenti aree ed edifici inclusi in due beni protetti dall'UNESCO: alcuni palazzi e zone facenti parte del circuito delle residenze sabaude in Piemonte (patrimonio dell'umanità) e l'area delle Colline del Po (riserva della biosfera). La costante crescita d'importanza a livello internazionale ha fatto raggiungere a Torino il rango di città globale (terza città italiana dopo Milano e Roma) nella categoria Gamma.",
-        "imageName": "torino"
+        "imageName": "torino",
+        "photoCredit": {
+            "author": "Lorenzofaoro",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Mole_Antonelliana,_another_view_(Cinema_museum).jpg"
+        }
     },
     {
         "name": "Napoli",
@@ -87,7 +132,12 @@
             "latitude": 40.805238937901024
         },
         "description": "Napoli è un comune italiano di 911.621 abitanti, terzo in Italia per popolazione, capoluogo della Regione Campania, dell'omonima città metropolitana e centro di una delle più popolose e densamente popolate aree metropolitane d'Europa. \nFondata dai cumani nell'VIII secolo a.C., fu tra le città più importanti della Magna Grecia e giocò un notevole ruolo commerciale, culturale e religioso nei confronti delle popolazioni italiche circostanti. Dopo il crollo dell'Impero romano, nell'VIII secolo la città formò un ducato autonomo indipendente dall'Impero bizantino; in seguito, dal XIII secolo e per più di cinquecento anni, fu capitale del Regno di Napoli; con la Restaurazione divenne capitale del Regno delle Due Sicilie sotto i Borbone fino all'Unità d'Italia. \nSede della Federico II, la più antica università del mondo a essere nata attraverso un provvedimento statale, ospita, altresì, L'Orientale, la più antica università di studi sinologici e orientalistici del continente, e la Nunziatella, una delle più antiche e prestigiose accademie militari del mondo. \nLuogo d'origine della lingua napoletana, ha rivestito e riveste tuttora un forte peso in numerosi campi del sapere, della cultura e dell'immaginario collettivo. Protagonista dell'umanesimo e centro illuminista di livello europeo, Napoli è stata a lungo un punto di riferimento globale per la musica classica e l'opera attraverso la scuola musicale napoletana, dando tra l'altro origine all'opera buffa. \nCittà dall'imponente tradizione nel campo delle arti figurative, che affonda le proprie radici nell'età classica, ha dato luogo a movimenti architettonici e pittorici originali, quali il rinascimento napoletano e il barocco napoletano, il caravaggismo, la scuola di Posillipo, la scuola di Resina e il liberty napoletano, nonché ad arti minori, ma di rilevanza internazionale, quali la porcellana di Capodimonte e il presepe napoletano. \nÈ all'origine di una forma distintiva di teatro, di una canzone di fama mondiale e di una peculiare tradizione culinaria che comprende alimenti che assumono il ruolo di icone globali, come la pizza napoletana e l'arte dei suoi pizzaioli, che è stata dichiarata dall'UNESCO patrimonio immateriale dell'umanità. \nNel 1995 il centro storico di Napoli è stato riconosciuto dall'UNESCO come patrimonio dell'umanità per i suoi edifici e monumenti, che testimoniano circa tremila anni di storia. Nel 1997 l'apparato vulcanico Somma-Vesuvio è stato eletto dalla stessa agenzia internazionale (con il vicino Miglio d'oro, in cui ricadono anche i quartieri orientali della città) tra le riserve mondiali della biosfera.",
-        "imageName": "napoli"
+        "imageName": "napoli",
+        "photoCredit": {
+            "author": "Mfran22",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Napoli_panorama_di_Napoli_da_Castel_Sant%27Elmo_-.jpg"
+        }
     },
     {
         "name": "Po",
@@ -102,7 +152,12 @@
             "latitude": 45.06000079114771
         },
         "description": "La sua lunghezza, 652 km, lo rende il più lungo fiume interamente compreso nel territorio italiano, quello con il bacino idrografico più esteso (circa 71.000 km²) e anche quello con la massima portata alla foce, oltre ad essere il quinto fiume europeo (esclusa la Russia) per portata media (dopo Danubio, Reno, Rodano e Dnepr). \nHa origine in Piemonte, sul Monviso, al Pian del Re, bagna direttamente un capoluogo di regione (Torino) e due capoluoghi di provincia (Piacenza e Cremona) e lambisce altri due capoluoghi di provincia (Pavia e Ferrara), segnando inoltre per lunghi tratti il confine tra Lombardia e Emilia-Romagna, nonché tra quest'ultima e il Veneto, prima di sfociare nel mare Adriatico in un vasto delta con sei rami. \nAttraversa 13 province (Cuneo, Torino, Vercelli, Alessandria, Pavia, Lodi, Cremona, Mantova, Piacenza, Parma, Reggio Emilia, Ferrara e Rovigo). Per la maggior parte del suo corso il Po scorre su un territorio pianeggiante al quale dà il nome, la Pianura Padana. \nPer la posizione geografica, la lunghezza, il bacino e gli eventi storici, sociali ed economici che hanno riguardato il fiume sin dall'antichità, il Po è riconosciuto come il più importante tra i fiumi d'Italia.",
-        "imageName": "po"
+        "imageName": "po",
+        "photoCredit": {
+            "author": "Bruce The Deus",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Po_e_Gran_Madre_(Turin,_2016).jpg"
+        }
     },
     {
         "name": "Adige",
@@ -117,7 +172,12 @@
             "latitude": 45.95129030841165
         },
         "description": "L'Adige è un fiume dell'Italia nordorientale, per lunghezza – circa 410 km – il secondo fiume italiano dopo il Po, il terzo per ampiezza di bacino dopo Po e Tevere, il quarto per volume d'acque dopo Po, Ticino e Tevere, con 235 m³/s di portata media annua presso la foce. \nNasce presso il passo Resia (Reschenpass) nell'Alta Val Venosta (Obervinschgau) in Alto Adige e sfocia nel mare Adriatico presso i comuni di Chioggia e Rosolina, nelle rispettive frazioni di Ca'lino di Chioggia e di Rosolina Mare, dopo aver attraversato le città di Trento, Rovereto, Verona, Legnago, Cavarzere, lambendo Merano, Bolzano e Rovigo, passando interamente per le regioni Trentino-Alto Adige e Veneto. \nLa valle in cui scorre assume vari nomi: val Venosta tra la sorgente e Merano, valle dell'Adige tra Merano e Trento, Vallagarina tra Trento e Verona, e quindi val Padana tra Verona e la foce, con un'ampia area destra del fiume vicino alla foce che fa anche parte del Parco Delta del Po.",
-        "imageName": "adige"
+        "imageName": "adige",
+        "photoCredit": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:20110720_Verona_Ponte_Pietra_Imgp3107.jpg"
+        }
     },
     {
         "name": "Tevere",
@@ -132,7 +192,12 @@
             "latitude": 42.19283745538736
         },
         "description": "Il Tevere (chiamato anticamente prima Albula, poi Thybris ed infine Tiberis) è il principale fiume dell'Italia centrale e peninsulare; con 405 km di corso è il terzo fiume italiano per lunghezza (dopo il Po e l'Adige). Secondo solo al Po per ampiezza del bacino idrografico, con 324 m³/s di portata media annua alla foce è anche il terzo corso d'acqua nazionale (dopo il Po e il Ticino) per volume di trasporto. Inoltre è il 1º fiume appenninico per lunghezza e portata. \nBagna direttamente 4 regioni (Emilia-Romagna, Toscana, Umbria e Lazio), 8 province (Forlì-Cesena, Rimini, Arezzo, Perugia, Terni, Viterbo, Rieti e Roma) ed 82 comuni della Valle del Tevere, tra cui Perugia e Roma.",
-        "imageName": "tevere"
+        "imageName": "tevere",
+        "photoCredit": {
+            "author": "Jean-Pol GRANDMONT",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:0_Pont_et_ch%C3%A2teau_Sant%27Angelo_-_Rome_(1).JPG"
+        }
     },
     {
         "name": "Serio",
@@ -147,7 +212,12 @@
             "latitude": 45.521518203349004
         },
         "description": "Il Serio è un fiume che scorre interamente in Lombardia e attraversa le province di Bergamo e Cremona. Nasce dal Monte Torena e scende verso la pianura formando la val Seriana. Complessivamente è lungo 124 km e si getta nell'Adda in località Boccaserio, frazione di Montodine.",
-        "imageName": "serio"
+        "imageName": "serio",
+        "photoCredit": {
+            "author": "Andrea Castoldi",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:CascataSerio2.jpg"
+        }
     },
     {
         "name": "Arno",
@@ -162,7 +232,12 @@
             "latitude": 43.74059768348311
         },
         "description": "L'Arno è il secondo maggior fiume dell'Italia peninsulare dopo il Tevere e il principale corso d'acqua della Toscana. Ha una lunghezza totale di 241 km, un bacino di 8.228 km² e una portata media stimata annua presso la foce di circa 110 m³/s. \nNasce sul versante meridionale del Monte Falterona, e precisamente dalla sorgente di Capo d'Arno, nell'Appennino tosco-romagnolo, a quota 1.358 m sul livello del mare, e sfocia nel Mar Ligure dopo avere attraversato Pisa.",
-        "imageName": "arno"
+        "imageName": "arno",
+        "photoCredit": {
+            "author": "Markus Bernet",
+            "license": "CC BY-SA 2.5",
+            "source": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_Firenze.jpg"
+        }
     },
     {
         "name": "Adda",
@@ -177,7 +252,12 @@
             "latitude": 45.618017783661024
         },
         "description": "L'Adda è un fiume dell'Italia settentrionale, il cui corso è interamente compreso in Lombardia. Il nome potrebbe per alcuni derivare dal latino 'Ad dua' con il significato di 'due sorgenti', mentre secondo altri studiosi il nome sarebbe di origine celtica, derivando dal vocabolo 'abda', nel senso di “acqua che scorre impetuosa”. \nCon un percorso che si sviluppa per 313 km, è il quarto fiume italiano per lunghezza dopo il Po, l'Adige e il Tevere e il sesto per ampiezza di bacino dopo il Po, il Tevere, l'Adige, il Tanaro e l'Arno. È il più lungo affluente del Po e della penisola e attraversa le Province di Sondrio, Como, Lecco, Bergamo, Monza e Brianza, Milano, Cremona e Lodi. \nÈ il principale fiume della Valtellina, oltre che maggiore immissario del Lario, e sfocia nel Po in località Brevia nel comune di Castelnuovo Bocca d'Adda, in provincia di Lodi. Possiede una notevole importanza storica, culturale e ambientale, attraversando il Parco nazionale dello Stelvio, due parchi regionali e l'Ecomuseo Adda di Leonardo.",
-        "imageName": "adda"
+        "imageName": "adda",
+        "photoCredit": {
+            "author": "Bahnfrend",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Fiume_Adda,_Tirano,_2014.JPG"
+        }
     },
     {
         "name": "Monte Bianco",
@@ -192,7 +272,12 @@
             "latitude": 45.79280986779499
         },
         "description": "Il Monte Bianco (Mont Blanc in francese e in arpitano), con un'altitudine di 4805,59 m s.l.m., è la montagna più alta delle Alpi, d'Italia, di Francia e anche d'Europa, secondo alcune convenzioni geografiche, da cui i soprannomi di tetto d'Europa e di Re delle Alpi, condividendo assieme al monte Elbrus nel Caucaso un posto tra le cosiddette Seven Summits del pianeta. \nPosta nel settore delle Alpi Nord-occidentali, lungo la sezione alpina delle Alpi Graie, sulla linea spartiacque tra la Valle d'Aosta (val Veny e val Ferret in Italia) e l'Alta Savoia (valle dell'Arve in Francia), nei territori comunali di Courmayeur e Chamonix-Mont-Blanc, dà il nome all'omonimo massiccio, appartenente alla sottosezione delle Alpi del Monte Bianco. \nPrevalentemente di natura granitica, irta di guglie e di creste, intagliata da profondi valloni nei quali scorrono numerosi ghiacciai, è considerata una montagna di grande richiamo per l'alpinismo internazionale e, dal punto di vista della storiografia alpinistica, la nascita dell'alpinismo stesso coincide con la data della sua prima ascensione: l'8 agosto 1786.",
-        "imageName": "monteBianco"
+        "imageName": "monteBianco",
+        "photoCredit": {
+            "author": "Guillaume Baviere from Stockholm, Sweden",
+            "license": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:2019-07-23_-_Flickr_-_Gi%C3%A5m.jpg"
+        }
     },
     {
         "name": "Cervino",
@@ -207,7 +292,12 @@
             "latitude": 45.956224197243415
         },
         "description": "Il Cervino è una montagna delle Alpi alta 4478 m s.l.m., settima vetta e terza montagna italiana per altitudine, situata nelle Alpi Centrali lungo il confine tra Italia e Svizzera (a ovest del massiccio del Monte Rosa, a est del Grand Combin e a sud-ovest del Massiccio del Mischabel). \nCon una prominenza di 1031 m e un isolamento di 13,7 km (la montagna più alta di esso più vicina è il Lyskamm Occidentale, 4481 m, nel massiccio del Monte Rosa), si erge separato dalle altre vette circostanti e sovrasta i paesi di Breuil-Cervinia a sud in Italia e di Zermatt a nord in Svizzera, note località turistiche estive e invernali. \nCaratterizzato dalla particolare forma piramidale molto pronunciata, ha segnato in modo significativo la storia dell'alpinismo: la sua parete nord è infatti una delle classiche pareti nord delle Alpi. \nAttorno a esso si sviluppa il comprensorio sciistico del Matterhorn Ski Paradise, con possibilità di sci estivo sul ghiacciaio del plateau Rosa.",
-        "imageName": "cervino"
+        "imageName": "cervino",
+        "photoCredit": {
+            "author": "Mike Peel (www.mikepeel.net)",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:At_Switzerland_2005_137.jpg"
+        }
     },
     {
         "name": "Marmolada",
@@ -222,7 +312,12 @@
             "latitude": 46.42134107099919
         },
         "description": "La Marmolada è un gruppo montuoso delle Alpi orientali (Dolomiti di Fassa) al confine tra la provincia di Trento e la provincia di Belluno, il più alto delle Dolomiti stesse, raggiungendo la quota massima con la Punta Penia (3.343 m), delimitata ad oriente dalla Val Pettorina e ad occidente dalla Val di Fassa, con altre importanti vallate interne al gruppo (da est a ovest): la Val Contrin, la Val di Grepa e la Val San Nicolò. \nNon composta a rigore da dolomia (come le Dolomiti vere e proprie) bensì per lo più da calcari grigi molto compatti derivati da scogliere coralline (calcare della Marmolada), con inserti di materiale vulcanico, importante è anche la presenza al suo interno del più grande ghiacciaio delle Dolomiti, il ghiacciaio della Marmolada.",
-        "imageName": "marmolada"
+        "imageName": "marmolada",
+        "photoCredit": {
+            "author": "Hiroki Ogawa",
+            "license": "CC BY 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:3,343m_Marmolada_La_montagna_pi%C3%B9_alta_delle_Dolomiti_2,950m_Sasso_Pordoi_Italy_-_panoramio.jpg"
+        }
     },
     {
         "name": "Monte Rosa",
@@ -237,7 +332,12 @@
             "latitude": 45.893778201317055
         },
         "description": "Il Monte Rosa è il massiccio montuoso più esteso delle Alpi, il secondo per altezza dopo il Monte Bianco, il monte più alto della Svizzera, del Piemonte e il secondo più alto d'Italia, nonché quello con l'altitudine media più elevata (vi appartengono 9 delle prime 20 cime più alte della catena alpina), posto nel settore delle Alpi Nord-occidentali (sezione Alpi Pennine) lungo il confine spartiacque tra Italia (al confine tra Valle d'Aosta e Piemonte) e Svizzera, (a est del Cervino e a sud-est del Massiccio del Mischabel), dando il nome al supergruppo delle Alpi del Monte Rosa, composto da diversi e importanti gruppi e sottogruppi.",
-        "imageName": "monteRosa"
+        "imageName": "monteRosa",
+        "photoCredit": {
+            "author": "Hansueli Krapf",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:2012-08-17_13-19-35_Switzerland_Canton_du_Valais_Blatten.JPG"
+        }
     },
     {
         "name": "Gran Sasso",
@@ -252,7 +352,12 @@
             "latitude": 42.4692
         },
         "description": "Il Gran Sasso d'Italia (o semplicemente Gran Sasso) è il massiccio montuoso più alto degli Appennini e dell'Italia peninsulare, situato interamente in Abruzzo, nella dorsale più orientale dell'Appennino abruzzese, al confine fra le province dell'Aquila, di Teramo e di Pescara. \nComposto da diversi e adiacenti gruppi montuosi e compreso tra i Monti della Laga a nord-ovest (da questi separato dall'alta Valle del Vomano e la Strada statale 80 del Gran Sasso d'Italia che l'attraversa), il teramano a nord-est, la piana di Assergi e la Conca Aquilana a sud-ovest, la Piana di Navelli e la Valle del Tirino a sud, le gole di Popoli a sud-est, è un'area ambientale tutelata con l'istituzione del parco nazionale del Gran Sasso e Monti della Laga e su di esso ricadevano la comunità montana Gran Sasso e la comunità montana Campo Imperatore-Piana di Navelli.",
-        "imageName": "granSasso"
+        "imageName": "granSasso",
+        "photoCredit": {
+            "author": "Fiat 500e",
+            "license": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Corno_grande_da_campo_imperatore.jpg"
+        }
     },
     {
         "name": "Vesuvio",
@@ -267,7 +372,12 @@
             "latitude": 40.797675826331414
         },
         "description": "Il Vesuvio è uno stratovulcano situato in Italia, in posizione dominante rispetto al golfo di Napoli. È uno dei due vulcani attivi dell'Europa continentale (più precisamente è definito quiescente, risalendo l'ultima eruzione a 80 anni fa) nonché uno dei più studiati e pericolosi al mondo a causa dell'elevata popolazione delle zone circostanti e delle sue caratteristiche esplosive. L'area vesuviana presenta infatti un'alta densità di popolazione e il numero dei residenti potenzialmente in pericolo si aggira intorno a 700.000.",
-        "imageName": "vesuvio"
+        "imageName": "vesuvio",
+        "photoCredit": {
+            "author": "Colin W",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Mount_Vesuvius,_Pompei_-_panoramio.jpg"
+        }
     },
     {
         "name": "Etna",
@@ -282,7 +392,12 @@
             "latitude": 37.71619029800288
         },
         "description": "L'Etna è uno stratovulcano complesso della Sicilia originatosi nel Quaternario, ed è il più alto vulcano attivo della placca euroasiatica. Le sue frequenti eruzioni nel corso del tempo hanno modificato, a volte anche profondamente, il paesaggio circostante e in tante occasioni hanno costituito una minaccia per gli insediamenti abitativi nati nel tempo alle sue pendici. Il 21 giugno 2013, la XXXVII sessione del Comitato UNESCO ha inserito l'Etna nell'elenco dei beni costituenti il Patrimonio dell'umanità.",
-        "imageName": "etna"
+        "imageName": "etna",
+        "photoCredit": {
+            "author": "Dariolp83",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Catania_vista_dall%27alto_e_il_vulcano_Etna_a_sovrastarla.jpg"
+        }
     },
     {
         "name": "Lago Maggiore",
@@ -297,7 +412,12 @@
             "latitude": 45.89661170367076
         },
         "description": "Il Lago Maggiore o Verbano è un lago prealpino di origine fluvioglaciale della regione geografica italiana. Le sue rive sono condivise tra Svizzera (Canton Ticino) e Italia (province di Verbano-Cusio-Ossola e Novara, in Piemonte, e Varese, in Lombardia). \nIl nome Maggiore deriva dal fatto che è il più grande tra i laghi della zona, ma fra i laghi italiani è il secondo per superficie dopo il lago di Garda (nonché il secondo per profondità dopo il lago di Como). In passato era unito al lago di Mergozzo, da cui fu separato a causa della formazione della Piana di Fondotoce.",
-        "imageName": "maggiore"
+        "imageName": "maggiore",
+        "photoCredit": {
+            "author": "Isiwal",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Lago_Maggiore_Isola_Superiore_from_Isola_Bella.jpg"
+        }
     },
     {
         "name": "Lago di Garda",
@@ -312,7 +432,12 @@
             "latitude": 45.538739816750834
         },
         "description": "Il lago di Garda o Benaco è il maggiore lago italiano, con una superficie di circa 370 km². Cerniera fra tre regioni, Lombardia (provincia di Brescia), Veneto (provincia di Verona) e Trentino-Alto Adige (Provincia autonoma di Trento), è posto in parallelo all'Adige, da cui è diviso dal massiccio del monte Baldo. \nA settentrione si presenta stretto a imbuto mentre a meridione si allarga, circondato da colline moreniche che rendono più dolce il paesaggio. Il lago è un'importante meta turistica ed è visitato ogni anno da milioni di persone.",
-        "imageName": "garda"
+        "imageName": "garda",
+        "photoCredit": {
+            "author": "Dguendel",
+            "license": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Malcesine,_Blick_zur_Burg.JPG"
+        }
     },
     {
         "name": "Lago di Como",
@@ -327,7 +452,12 @@
             "latitude": 45.961324227811765
         },
         "description": "Il lago di Como o Lario è un lago italiano naturale prealpino di origine fluvioglaciale ricadente nei territori appartenenti alle province di Como e di Lecco a forma di una 'Y' capovolta con tre rami sottili che convergono in corrispondenza dell’epicentro di Bellagio con la sua punta detta 'spartivento'. \nPosto a circa 50 km a nord di Milano, è il lago più profondo d'Italia, quello con maggiore estensione perimetrale e il terzo per superficie e volume: la portata del fiume Adda all'uscita del lago si aggira intorno ai 130 metri cubi al secondo, i quali derivano in gran parte dall'alto Adda (87 metri cubi al secondo) e dal Mera (23 metri cubi al secondo), mentre i rimanenti 20 derivano da corsi d'acqua minori. \nLe cave di marmo presenti nei dintorni del lago sono state essenziali per quanto riguarda la tradizione lombarda di scultori, scalpellini e architetti, «incrementata dalla lunga e impegnativa fabbrica del Duomo di Milano».",
-        "imageName": "como"
+        "imageName": "como",
+        "photoCredit": {
+            "author": "Hanno Rathmann",
+            "license": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Varenna_2019.jpg"
+        }
     },
     {
         "name": "Lago d'Iseo",
@@ -342,7 +472,12 @@
             "latitude": 45.71061665331113
         },
         "description": "Il lago d'Iseo o Sebino è un lago italiano dell'Italia settentrionale, di origine glaciale, situato in Lombardia. Situato a 180 m di quota nelle Prealpi, posto in fondo alla Val Camonica, con una superficie di 65,3 km² e una profondità massima di 251 metri (5º per profondità in Italia), si incunea tra le province di Brescia e Bergamo e ospita la più grande isola lacustre naturale d'Italia nonché la più alta isola lacustre d'Europa che prende il nome di Monte Isola, cui fanno da satelliti a nord e a sud i due isolotti di Loreto e di San Paolo. Ha come principale immissario ed emissario il fiume Oglio e inoltre contiene più di 500 specie animali differenti.",
-        "imageName": "iseo"
+        "imageName": "iseo",
+        "photoCredit": {
+            "author": "Franco Folini",
+            "license": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Iseo_Lake_Lombardy,_Italy.jpg"
+        }
     },
     {
         "name": "Lago di Bolsena",
@@ -357,7 +492,12 @@
             "latitude": 42.55032903558665
         },
         "description": "Il lago di Bolsena o Volsinio è un lago dell'Italia centrale, posto nell'alto Lazio, nella parte settentrionale della provincia di Viterbo (Alta Tuscia). Formatosi oltre 300.000 anni fa in seguito al collasso calderico di alcuni vulcani del complesso dei monti Volsini che ha accompagnato lo sprofondamento vulcano-tettonico dell'area, è lambito per una parte considerevole dalla strada consolare Cassia, a pochi chilometri dal monte Amiata, ed è il lago di origine vulcanica più grande d'Europa.",
-        "imageName": "bolsena"
+        "imageName": "bolsena",
+        "photoCredit": {
+            "author": "Maria Piccinini",
+            "license": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:A_walk_in_front_of_Capodimonte_-_Maria_Piccinini.jpg"
+        }
     },
     {
         "name": "Lago Trasimeno",
@@ -372,7 +512,12 @@
             "latitude": 43.09924458568554
         },
         "description": "Il lago Trasimeno è un lago tettonico della provincia di Perugia, nella regione Umbria. Con una superficie di 128 km², è il lago più esteso dell'Italia centrale, quarto tra i laghi d'Italia subito dopo il lago di Como; tale estensione si affianca, però, ad una scarsa profondità (media 4,3 m, massima 6 m), che lo fa classificare come un lago tipo laminare.",
-        "imageName": "trasimeno"
+        "imageName": "trasimeno",
+        "photoCredit": {
+            "author": "Adbar",
+            "license": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Castiglione_del_Lago,_Lago_Trasimeno.jpg"
+        }
     },
     {
         "name": "Bologna",
