@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Foundation
 import Observation
 import FirebaseAuth
@@ -9,11 +10,18 @@ class ModelData {
     var landmarks: [Landmark] = []
     var profile = Profile.default
     private(set) var favoriteIDs: Set<Int> = []
+    private(set) var visitedIDs: Set<Int> = []
+    /// `true` se l'utente ha collegato il proprio account Apple.
+    private(set) var isSignedIn = false
+    private(set) var accountEmail: String?
     var isLoading = false
     var errorMessage: String? = nil
 
     private let container: ModelContainer
     private var context: ModelContext
+    /// `false` finché il dispositivo non ha dati propri (prima installazione, o
+    /// cambio di account): allora i dati remoti si aggiungono invece di essere sostituiti.
+    @ObservationIgnored private var hasLocalPlaces = false
 
     var features: [Landmark] {
         landmarks.filter { $0.isFeatured }
@@ -33,6 +41,8 @@ class ModelData {
         loadFromCache()
         loadProfileFromCache()
         favoriteIDs = Set(savedFavoriteIDs ?? [])
+        visitedIDs = Set(savedVisitedIDs ?? [])
+        hasLocalPlaces = savedFavoriteIDs != nil || savedVisitedIDs != nil
     }
 
     // MARK: - Cache locale (SwiftData)
@@ -111,32 +121,146 @@ class ModelData {
         return Firestore.firestore().collection("profiles").document(uid)
     }
 
-    private var favoritesDocument: DocumentReference? {
+    /// Preferiti (`ids`) e luoghi visitati (`visited`) dell'utente.
+    private var placesDocument: DocumentReference? {
         guard let uid = Auth.auth().currentUser?.uid else { return nil }
         return Firestore.firestore().collection("favorites").document(uid)
     }
 
-    /// Accede in modo anonimo (l'accesso persiste tra gli avvii) e scarica profilo e preferiti.
+    /// Accede in modo anonimo (l'accesso persiste tra gli avvii) e scarica profilo, preferiti e luoghi visitati.
     func connectUser() {
+        updateAccountState()
         if Auth.auth().currentUser != nil {
             fetchProfile()
-            fetchFavorites()
+            fetchPlaces()
             return
         }
         Auth.auth().signInAnonymously { _, error in
             if let error {
-                // Profilo e preferiti restano comunque salvati sul dispositivo.
+                // Profilo, preferiti e luoghi visitati restano comunque salvati sul dispositivo.
                 print("Accesso anonimo non riuscito: \(error.localizedDescription)")
                 return
             }
+            self.updateAccountState()
             self.fetchProfile()
-            self.fetchFavorites()
+            self.fetchPlaces()
         }
     }
 
+    // MARK: - Account Apple
+
+    private enum AccountError: LocalizedError {
+        case invalidCredential, notSignedIn
+
+        var errorDescription: String? {
+            switch self {
+            case .invalidCredential: "Apple non ha restituito credenziali valide."
+            case .notSignedIn: "Nessun account collegato."
+            }
+        }
+    }
+
+    private func updateAccountState() {
+        let user = Auth.auth().currentUser
+        isSignedIn = user.map { !$0.isAnonymous } ?? false
+        accountEmail = user?.email
+    }
+
+    private func appleCredential(
+        from authorization: ASAuthorization,
+        nonce: String
+    ) throws -> (apple: ASAuthorizationAppleIDCredential, firebase: AuthCredential) {
+        guard let apple = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let tokenData = apple.identityToken,
+              let token = String(data: tokenData, encoding: .utf8) else {
+            throw AccountError.invalidCredential
+        }
+        let firebase = OAuthProvider.appleCredential(
+            withIDToken: token,
+            rawNonce: nonce,
+            fullName: apple.fullName
+        )
+        return (apple, firebase)
+    }
+
+    /// Collega l'account Apple all'utente anonimo, che conserva così i suoi dati.
+    /// Se l'account esiste già (altro dispositivo), vi accede e unisce i luoghi.
+    @MainActor
+    func signIn(with authorization: ASAuthorization, nonce: String) async throws {
+        let credential = try appleCredential(from: authorization, nonce: nonce).firebase
+
+        if let user = Auth.auth().currentUser, user.isAnonymous {
+            do {
+                _ = try await user.link(with: credential)
+            } catch {
+                // Il token Apple vale una volta sola: se l'account esiste già,
+                // Firebase allega all'errore una credenziale nuova per accedere.
+                let key = "FIRAuthErrorUserInfoUpdatedCredentialKey"
+                guard let existing = (error as NSError).userInfo[key] as? AuthCredential else { throw error }
+                _ = try await Auth.auth().signIn(with: existing)
+                hasLocalPlaces = false
+            }
+        } else {
+            _ = try await Auth.auth().signIn(with: credential)
+            hasLocalPlaces = false
+        }
+
+        updateAccountState()
+        fetchProfile()
+        fetchPlaces()
+    }
+
+    @MainActor
+    func signOut() throws {
+        try Auth.auth().signOut()
+        clearPersonalData()
+        connectUser()
+    }
+
+    /// Elimina l'account e i dati su Firestore. Firebase richiede un accesso recente,
+    /// quindi serve una nuova conferma con Apple.
+    @MainActor
+    func deleteAccount(confirmedBy authorization: ASAuthorization, nonce: String) async throws {
+        guard let user = Auth.auth().currentUser, !user.isAnonymous else { throw AccountError.notSignedIn }
+        let credential = try appleCredential(from: authorization, nonce: nonce)
+        _ = try await user.reauthenticate(with: credential.firebase)
+
+        try await placesDocument?.delete()
+        try await profileDocument?.delete()
+
+        // Revoca anche l'autorizzazione data all'app nell'account Apple. Se non riesce
+        // l'account va eliminato lo stesso.
+        if let codeData = credential.apple.authorizationCode,
+           let code = String(data: codeData, encoding: .utf8) {
+            do {
+                try await Auth.auth().revokeToken(withAuthorizationCode: code)
+            } catch {
+                print("Revoca del token Apple non riuscita: \(error.localizedDescription)")
+            }
+        }
+
+        try await user.delete()
+        clearPersonalData()
+        connectUser()
+    }
+
+    private func clearPersonalData() {
+        profile = .default
+        saveProfileToCache()
+        favoriteIDs = []
+        visitedIDs = []
+        UserDefaults.standard.removeObject(forKey: Self.favoritesKey)
+        UserDefaults.standard.removeObject(forKey: Self.visitedKey)
+        hasLocalPlaces = false
+        updateAccountState()
+    }
+
     private func fetchProfile() {
-        profileDocument?.getDocument { snapshot, error in
-            guard error == nil, let snapshot else { return }
+        guard let document = profileDocument else { return }
+        document.getDocument { snapshot, error in
+            // Se nel frattempo l'utente è cambiato, la risposta non lo riguarda più.
+            guard error == nil, let snapshot,
+                  document.documentID == Auth.auth().currentUser?.uid else { return }
             if !snapshot.exists {
                 // Primo accesso: il documento parte dal profilo già salvato sul dispositivo.
                 self.syncProfileToFirestore()
@@ -235,32 +359,100 @@ class ModelData {
             favoriteIDs.remove(id)
         }
         saveFavoritesLocally()
-        syncFavoritesToFirestore()
+        syncPlace(id, isIncluded: isFavorite, in: "ids")
     }
 
-    /// L'utente anonimo corrisponde a un solo dispositivo, quindi i preferiti locali
-    /// hanno la precedenza; quelli remoti servono solo se in locale non c'è nulla
-    /// (per esempio dopo una reinstallazione).
-    private func fetchFavorites() {
-        favoritesDocument?.getDocument { snapshot, error in
-            guard error == nil, let snapshot else { return }
-            let remote = snapshot.data()?["ids"] as? [Int]
+    // MARK: - Luoghi visitati (per utente)
 
-            if let local = self.savedFavoriteIDs {
-                if Set(local) != Set(remote ?? []) { self.syncFavoritesToFirestore() }
-            } else if let remote {
-                self.favoriteIDs = Set(remote)
-                self.saveFavoritesLocally()
+    private static let visitedKey = "visitedIDs"
+
+    /// `nil` se su questo dispositivo non è mai stato segnato né scaricato un luogo visitato.
+    private var savedVisitedIDs: [Int]? {
+        UserDefaults.standard.array(forKey: Self.visitedKey) as? [Int]
+    }
+
+    private func saveVisitedLocally() {
+        UserDefaults.standard.set(visitedIDs.sorted(), forKey: Self.visitedKey)
+    }
+
+    func isVisited(_ landmark: Landmark) -> Bool {
+        visitedIDs.contains(landmark.id)
+    }
+
+    func setVisited(_ isVisited: Bool, for id: Int) {
+        if isVisited {
+            visitedIDs.insert(id)
+        } else {
+            visitedIDs.remove(id)
+        }
+        saveVisitedLocally()
+        syncPlace(id, isIncluded: isVisited, in: "visited")
+    }
+
+    struct RegionProgress: Identifiable {
+        var name: String
+        var visited: Int
+        var total: Int
+        var id: String { name }
+    }
+
+    var visitedCount: Int { landmarks.filter(isVisited).count }
+
+    /// Prima le regioni con più luoghi visitati, poi in ordine alfabetico.
+    var regionProgress: [RegionProgress] {
+        Dictionary(grouping: landmarks, by: \.state)
+            .map { RegionProgress(name: $0.key, visited: $0.value.filter(isVisited).count, total: $0.value.count) }
+            .sorted {
+                $0.visited != $1.visited
+                    ? $0.visited > $1.visited
+                    : $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+    }
+
+    // MARK: - Sincronizzazione di preferiti e visitati
+
+    /// Un utente anonimo corrisponde a un solo dispositivo, quindi vincono i dati locali.
+    /// Un account Apple può stare su più dispositivi, quindi vincono quelli di Firestore.
+    /// Se il dispositivo non ha ancora dati propri, i due elenchi si uniscono.
+    private func fetchPlaces() {
+        guard let document = placesDocument else { return }
+        document.getDocument { snapshot, error in
+            // Se nel frattempo l'utente è cambiato, la risposta non lo riguarda più.
+            guard error == nil, let snapshot,
+                  document.documentID == Auth.auth().currentUser?.uid else { return }
+            let remoteFavorites = Set(snapshot.data()?["ids"] as? [Int] ?? [])
+            let remoteVisited = Set(snapshot.data()?["visited"] as? [Int] ?? [])
+
+            if !self.hasLocalPlaces {
+                self.favoriteIDs.formUnion(remoteFavorites)
+                self.visitedIDs.formUnion(remoteVisited)
+            } else if self.isSignedIn && snapshot.exists {
+                self.favoriteIDs = remoteFavorites
+                self.visitedIDs = remoteVisited
+            }
+            self.hasLocalPlaces = true
+            self.saveFavoritesLocally()
+            self.saveVisitedLocally()
+
+            if self.favoriteIDs != remoteFavorites || self.visitedIDs != remoteVisited {
+                document.setData([
+                    "ids": self.favoriteIDs.sorted(),
+                    "visited": self.visitedIDs.sorted()
+                ], merge: true, completion: Self.logPlacesError)
             }
         }
     }
 
-    /// Se fallisce, i preferiti restano sul dispositivo e si riprova al prossimo avvio.
-    private func syncFavoritesToFirestore() {
-        favoritesDocument?.setData(["ids": favoriteIDs.sorted()]) { error in
-            if let error {
-                print("Preferiti non sincronizzati: \(error.localizedDescription)")
-            }
+    /// Invia solo la modifica, così non cancella quelle fatte su altri dispositivi.
+    /// Se fallisce, i dati restano sul dispositivo.
+    private func syncPlace(_ id: Int, isIncluded: Bool, in field: String) {
+        let change = isIncluded ? FieldValue.arrayUnion([id]) : FieldValue.arrayRemove([id])
+        placesDocument?.setData([field: change], merge: true, completion: Self.logPlacesError)
+    }
+
+    @Sendable private static func logPlacesError(_ error: Error?) {
+        if let error {
+            print("Preferiti e visitati non sincronizzati: \(error.localizedDescription)")
         }
     }
 }

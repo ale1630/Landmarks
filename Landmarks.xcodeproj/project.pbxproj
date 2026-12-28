@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		7150678030595C0B0015F023 /* LandmarkCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7150677F30595C0A0015F023 /* LandmarkCache.swift */; };
 		7150678230595C0D0015F023 /* ProfileCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7150678130595C0C0015F023 /* ProfileCache.swift */; };
+		A7D4E11022EF0000100C0DE0 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E11012EF0000100C0DE0 /* LocationProvider.swift */; };
 		715F40FC2BC57C7E0098258D /* HikeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715F40FB2BC57C7E0098258D /* HikeBadge.swift */; };
 		717ED4302F8AC9FB00347A45 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */; };
 		718084652BA4376200EC3C9F /* HexagonParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718084642BA4376200EC3C9F /* HexagonParameters.swift */; };
@@ -25,6 +26,7 @@
 		71C6009E2BA4B03E00D49519 /* CategoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009D2BA4B03E00D49519 /* CategoryItem.swift */; };
 		71C600A02BA4CD6900D49519 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009F2BA4CD6900D49519 /* Profile.swift */; };
 		71C600A22BA4CE3000D49519 /* ProfileHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A12BA4CE3000D49519 /* ProfileHost.swift */; };
+		A7D4E12022EF0000100C0DE0 /* AccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E12012EF0000100C0DE0 /* AccountSection.swift */; };
 		71C600A42BA4CE5A00D49519 /* ProfileSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */; };
 		71C600A82BA4D03000D49519 /* ProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A72BA4D03000D49519 /* ProfileEditor.swift */; };
 		71C600AB2BA4D16B00D49519 /* PageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600AA2BA4D16B00D49519 /* PageViewController.swift */; };
@@ -63,6 +65,7 @@
 		710469532DCE0F36006C5754 /* LandmarksUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LandmarksUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7150677F30595C0A0015F023 /* LandmarkCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarkCache.swift; sourceTree = "<group>"; };
 		7150678130595C0C0015F023 /* ProfileCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCache.swift; sourceTree = "<group>"; };
+		A7D4E11012EF0000100C0DE0 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
 		715F40FB2BC57C7E0098258D /* HikeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HikeBadge.swift; sourceTree = "<group>"; };
 		717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		718084632BA4353400EC3C9F /* Landmarks.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Landmarks.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -77,6 +80,7 @@
 		71C6009D2BA4B03E00D49519 /* CategoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryItem.swift; sourceTree = "<group>"; };
 		71C6009F2BA4CD6900D49519 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
 		71C600A12BA4CE3000D49519 /* ProfileHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHost.swift; sourceTree = "<group>"; };
+		A7D4E12012EF0000100C0DE0 /* AccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSection.swift; sourceTree = "<group>"; };
 		71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSummary.swift; sourceTree = "<group>"; };
 		71C600A72BA4D03000D49519 /* ProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditor.swift; sourceTree = "<group>"; };
 		71C600AA2BA4D16B00D49519 /* PageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageViewController.swift; sourceTree = "<group>"; };
@@ -213,6 +217,7 @@
 				71C6009F2BA4CD6900D49519 /* Profile.swift */,
 				7150677F30595C0A0015F023 /* LandmarkCache.swift */,
 				7150678130595C0C0015F023 /* ProfileCache.swift */,
+				A7D4E11012EF0000100C0DE0 /* LocationProvider.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -257,6 +262,7 @@
 				C2C583BE24DB80C300DD0019 /* Helpers */,
 				7180846E2BA45F1000EC3C9F /* Badges */,
 				71C600A12BA4CE3000D49519 /* ProfileHost.swift */,
+				A7D4E12012EF0000100C0DE0 /* AccountSection.swift */,
 				71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */,
 				71C600A72BA4D03000D49519 /* ProfileEditor.swift */,
 			);
@@ -404,7 +410,9 @@
 				71C6008E2BA4832100D49519 /* Hike.swift in Sources */,
 				7150678030595C0B0015F023 /* LandmarkCache.swift in Sources */,
 				7150678230595C0D0015F023 /* ProfileCache.swift in Sources */,
+				A7D4E11022EF0000100C0DE0 /* LocationProvider.swift in Sources */,
 				71C600A22BA4CE3000D49519 /* ProfileHost.swift in Sources */,
+				A7D4E12022EF0000100C0DE0 /* AccountSection.swift in Sources */,
 				718084652BA4376200EC3C9F /* HexagonParameters.swift in Sources */,
 				718084692BA4491700EC3C9F /* BadgeSymbol.swift in Sources */,
 				71C600AF2BA4D28100D49519 /* PageView.swift in Sources */,
@@ -617,6 +625,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Landmarks/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "La posizione serve a mostrarti sulla mappa e a ordinare i luoghi per distanza da te.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -646,6 +655,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Landmarks/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "La posizione serve a mostrarti sulla mappa e a ordinare i luoghi per distanza da te.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

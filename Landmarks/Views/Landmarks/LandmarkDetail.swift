@@ -20,6 +20,13 @@ struct LandmarkDetail: View {
         )
     }
 
+    private var isVisited: Binding<Bool> {
+        Binding(
+            get: { modelData.isVisited(landmark) },
+            set: { modelData.setVisited($0, for: landmark.id) }
+        )
+    }
+
     // Lo spazio della vista, non il tipo di dispositivo: vale anche per
     // iPad, Split View e iPhone Duo aperto o chiuso.
     @State private var size = CGSize.zero
@@ -86,6 +93,27 @@ struct LandmarkDetail: View {
         }
     }
 
+    @ViewBuilder
+    private var actions: some View {
+        VisitedButton(isSet: isVisited)
+
+        if let directionsURL {
+            Link(destination: directionsURL) {
+                Label("Indicazioni", systemImage: "arrow.triangle.turn.up.right.diamond")
+                    .font(.subheadline)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(.ink)
+        }
+    }
+
+    /// Apre Mappe di Apple con il percorso verso il luogo.
+    private var directionsURL: URL? {
+        let coordinate = landmark.locationCoordinate
+        return URL(string: "https://maps.apple.com/?daddr=\(coordinate.latitude),\(coordinate.longitude)")
+    }
+
     private var information: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
@@ -111,6 +139,11 @@ struct LandmarkDetail: View {
             }
             .font(.caption)
             .foregroundStyle(.inkMuted)
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { actions }
+                VStack(alignment: .leading, spacing: 10) { actions }
+            }
 
             HairlineRule()
 
