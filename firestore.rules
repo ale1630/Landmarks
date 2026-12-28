@@ -12,6 +12,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Itinerari: come i luoghi, si modificano solo dalla console o con lo script.
+    match /itineraries/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Dati personali: solo il proprietario.
     match /profiles/{uid} {
       allow read, write: if isOwner(uid);

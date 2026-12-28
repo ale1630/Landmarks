@@ -47,6 +47,12 @@ struct CategoryHome: View {
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.paper)
 
+                    if !modelData.availableItineraries.isEmpty {
+                        ItineraryRow()
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.paper)
+                    }
+
                     ForEach(modelData.categories.keys.sorted(), id: \.self) { key in
                         CategoryRow(categoryName: key, items: modelData.categories[key]!)
                     }

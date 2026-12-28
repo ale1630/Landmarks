@@ -23,8 +23,10 @@
 		71C6008E2BA4832100D49519 /* Hike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6008D2BA4832100D49519 /* Hike.swift */; };
 		71C6009A2BA49FEF00D49519 /* CategoryHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600992BA49FEF00D49519 /* CategoryHome.swift */; };
 		71C6009C2BA4A4D100D49519 /* CategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009B2BA4A4D100D49519 /* CategoryRow.swift */; };
+		A7D4E14022EF0000100C0DE0 /* ItineraryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E14012EF0000100C0DE0 /* ItineraryRow.swift */; };
 		71C6009E2BA4B03E00D49519 /* CategoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009D2BA4B03E00D49519 /* CategoryItem.swift */; };
 		71C600A02BA4CD6900D49519 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009F2BA4CD6900D49519 /* Profile.swift */; };
+		A7D4E13022EF0000100C0DE0 /* Itinerary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E13012EF0000100C0DE0 /* Itinerary.swift */; };
 		71C600A22BA4CE3000D49519 /* ProfileHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A12BA4CE3000D49519 /* ProfileHost.swift */; };
 		A7D4E12022EF0000100C0DE0 /* AccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E12012EF0000100C0DE0 /* AccountSection.swift */; };
 		71C600A42BA4CE5A00D49519 /* ProfileSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */; };
@@ -36,6 +38,7 @@
 		C20D77EE24B665D7002E7AEA /* LandmarksApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D77ED24B665D7002E7AEA /* LandmarksApp.swift */; };
 		7150678430595C0F0015F023 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7150678330595C0E0015F023 /* Theme.swift */; };
 		C20D77F024B665D7002E7AEA /* LandmarkDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D77EF24B665D7002E7AEA /* LandmarkDetail.swift */; };
+		A7D4E15022EF0000100C0DE0 /* ItineraryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E15012EF0000100C0DE0 /* ItineraryDetail.swift */; };
 		C20D77F224B665D8002E7AEA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C20D77F124B665D8002E7AEA /* Assets.xcassets */; };
 		C20D77F524B665D8002E7AEA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C20D77F424B665D8002E7AEA /* Preview Assets.xcassets */; };
 		C20D77FD24B668F4002E7AEA /* CircleImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D77FC24B668F4002E7AEA /* CircleImage.swift */; };
@@ -77,8 +80,10 @@
 		71C6008D2BA4832100D49519 /* Hike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hike.swift; sourceTree = "<group>"; };
 		71C600992BA49FEF00D49519 /* CategoryHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryHome.swift; sourceTree = "<group>"; };
 		71C6009B2BA4A4D100D49519 /* CategoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRow.swift; sourceTree = "<group>"; };
+		A7D4E14012EF0000100C0DE0 /* ItineraryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryRow.swift; sourceTree = "<group>"; };
 		71C6009D2BA4B03E00D49519 /* CategoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryItem.swift; sourceTree = "<group>"; };
 		71C6009F2BA4CD6900D49519 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		A7D4E13012EF0000100C0DE0 /* Itinerary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Itinerary.swift; sourceTree = "<group>"; };
 		71C600A12BA4CE3000D49519 /* ProfileHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHost.swift; sourceTree = "<group>"; };
 		A7D4E12012EF0000100C0DE0 /* AccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSection.swift; sourceTree = "<group>"; };
 		71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSummary.swift; sourceTree = "<group>"; };
@@ -92,6 +97,7 @@
 		C20D77ED24B665D7002E7AEA /* LandmarksApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarksApp.swift; sourceTree = "<group>"; };
 		7150678330595C0E0015F023 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C20D77EF24B665D7002E7AEA /* LandmarkDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarkDetail.swift; sourceTree = "<group>"; };
+		A7D4E15012EF0000100C0DE0 /* ItineraryDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryDetail.swift; sourceTree = "<group>"; };
 		C20D77F124B665D8002E7AEA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C20D77F424B665D8002E7AEA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		C20D77FC24B668F4002E7AEA /* CircleImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleImage.swift; sourceTree = "<group>"; };
@@ -215,6 +221,7 @@
 				C20D780224B684BD002E7AEA /* Landmark.swift */,
 				71C6008D2BA4832100D49519 /* Hike.swift */,
 				71C6009F2BA4CD6900D49519 /* Profile.swift */,
+				A7D4E13012EF0000100C0DE0 /* Itinerary.swift */,
 				7150677F30595C0A0015F023 /* LandmarkCache.swift */,
 				7150678130595C0C0015F023 /* ProfileCache.swift */,
 				A7D4E11012EF0000100C0DE0 /* LocationProvider.swift */,
@@ -247,6 +254,7 @@
 				A7D4E1012EF0000100C0DE01 /* LandmarkMap.swift */,
 				C20D780024B6846F002E7AEA /* LandmarkRow.swift */,
 				C20D77EF24B665D7002E7AEA /* LandmarkDetail.swift */,
+				A7D4E15012EF0000100C0DE0 /* ItineraryDetail.swift */,
 			);
 			path = Landmarks;
 			sourceTree = "<group>";
@@ -256,6 +264,7 @@
 			children = (
 				71C600A92BA4D14500D49519 /* PageView */,
 				71C6009B2BA4A4D100D49519 /* CategoryRow.swift */,
+				A7D4E14012EF0000100C0DE0 /* ItineraryRow.swift */,
 				71C6009D2BA4B03E00D49519 /* CategoryItem.swift */,
 				C2C583BC24DB807000DD0019 /* ContentView.swift */,
 				C2C583C324DB80FC00DD0019 /* Landmarks */,
@@ -393,13 +402,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				71C6009C2BA4A4D100D49519 /* CategoryRow.swift in Sources */,
+				A7D4E14022EF0000100C0DE0 /* ItineraryRow.swift in Sources */,
 				71C600A02BA4CD6900D49519 /* Profile.swift in Sources */,
+				A7D4E13022EF0000100C0DE0 /* Itinerary.swift in Sources */,
 				C20D780524B684EC002E7AEA /* ModelData.swift in Sources */,
 				71C6009A2BA49FEF00D49519 /* CategoryHome.swift in Sources */,
 				71C600AD2BA4D24200D49519 /* FeatureCard.swift in Sources */,
 				7180846D2BA459FC00EC3C9F /* Badge.swift in Sources */,
 				715F40FC2BC57C7E0098258D /* HikeBadge.swift in Sources */,
 				C20D77F024B665D7002E7AEA /* LandmarkDetail.swift in Sources */,
+				A7D4E15022EF0000100C0DE0 /* ItineraryDetail.swift in Sources */,
 				7180846B2BA457E600EC3C9F /* RotateBadgeSymbol.swift in Sources */,
 				71C600B12BA4D43F00D49519 /* PageControl.swift in Sources */,
 				C20D77FF24B67FB3002E7AEA /* MapView.swift in Sources */,

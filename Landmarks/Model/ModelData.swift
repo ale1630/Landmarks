@@ -8,6 +8,7 @@ import SwiftData
 @Observable
 class ModelData {
     var landmarks: [Landmark] = []
+    private(set) var itineraries: [Itinerary] = []
     var profile = Profile.default
     private(set) var favoriteIDs: Set<Int> = []
     private(set) var visitedIDs: Set<Int> = []
@@ -333,6 +334,38 @@ class ModelData {
             self.landmarks = fetched.sorted { $0.id < $1.id }
             self.saveToCache()
         }
+    }
+
+    // MARK: - Itinerari
+
+    /// Senza connessione risponde la copia che Firestore tiene sul dispositivo.
+    /// Se manca anche quella, la sezione non compare e il resto dell'app funziona lo stesso.
+    func fetchItineraries() {
+        Firestore.firestore().collection("itineraries").getDocuments { snapshot, error in
+            guard let snapshot else {
+                print("Itinerari non disponibili: \(error?.localizedDescription ?? "errore sconosciuto")")
+                return
+            }
+            self.itineraries = snapshot.documents
+                .compactMap { document -> Itinerary? in
+                    do {
+                        return try document.data(as: Itinerary.self)
+                    } catch {
+                        print("Itinerario \(document.documentID) non valido: \(error)")
+                        return nil
+                    }
+                }
+                .sorted { $0.id < $1.id }
+        }
+    }
+
+    /// Le tappe nell'ordine di viaggio, senza i luoghi non ancora scaricati.
+    func stops(of itinerary: Itinerary) -> [Landmark] {
+        itinerary.landmarkIDs.compactMap { id in landmarks.first { $0.id == id } }
+    }
+
+    var availableItineraries: [Itinerary] {
+        itineraries.filter { !stops(of: $0).isEmpty }
     }
 
     // MARK: - Preferiti (per utente)
