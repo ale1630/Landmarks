@@ -21,6 +21,7 @@ struct LandmarksApp: App {
                 .task {
                     // Firebase è acceso: scarichiamo landmarks, profilo e preferiti in sicurezza
                     modelData.fetchLandmarks()
+                    modelData.fetchItineraries()
                     modelData.connectUser()
                 }
         }

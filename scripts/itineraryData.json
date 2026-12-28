@@ -1,0 +1,22 @@
+[
+  {"id": 1, "name": "I laghi del Nord", "landmarkIDs": [1061, 1020, 1022, 1023, 1021],
+   "description": "Da ovest a est, cinque laghi ai piedi delle Alpi. Si parte dall'isola di San Giulio, sul Lago d'Orta, e si passa per il Maggiore, Como e Iseo. Si arriva al Garda, il lago più grande d'Italia."},
+  {"id": 2, "name": "Tra le Dolomiti", "landmarkIDs": [1065, 1015, 1062, 1048],
+   "description": "Due laghi e due simboli delle Dolomiti, patrimonio dell'umanità UNESCO dal 2009. Prima di partire controlla l'apertura delle strade: d'inverno la neve può chiudere i passi, e d'estate l'accesso a Braies e alle Tre Cime può essere regolato."},
+  {"id": 3, "name": "I giganti delle Alpi", "landmarkIDs": [1047, 1046, 1013, 1014, 1016],
+   "description": "Le grandi montagne dell'arco alpino occidentale, dal Monviso al Monte Rosa. Si ammirano anche dalle valli: per salire in vetta servono esperienza, attrezzatura e una guida alpina."},
+  {"id": 4, "name": "I vulcani del Sud", "landmarkIDs": [1056, 1018, 1054, 1055, 1019],
+   "description": "Dal Golfo di Napoli alle Eolie, fino all'Etna, il vulcano attivo più alto d'Europa. Prima di salire informati sulle condizioni di accesso: cambiano con l'attività dei vulcani."},
+  {"id": 5, "name": "I laghi vulcanici del Lazio", "landmarkIDs": [1063, 1064, 1024],
+   "description": "Tre laghi nati dall'attività di antichi vulcani, a nord di Roma. Bracciano è il più vicino alla capitale, Vico il più alto e Bolsena il più grande dei tre."},
+  {"id": 6, "name": "Città d'arte del Centro", "landmarkIDs": [1003, 1035, 1034, 1002],
+   "description": "Dalla Firenze del Rinascimento alla Siena del Palio, poi Perugia e infine Roma. Quattro città da girare a piedi, tra piazze medievali, musei e rovine antiche."},
+  {"id": 7, "name": "Da Torino a Trieste", "landmarkIDs": [1005, 1001, 1030, 1004, 1033],
+   "description": "Il Nord da una parte all'altra, dalla Mole Antonelliana al mare di Trieste. In mezzo ci sono Milano, l'Arena di Verona e i canali di Venezia."},
+  {"id": 8, "name": "Da Napoli al Salento", "landmarkIDs": [1006, 1036, 1029, 1037],
+   "description": "Dal Tirreno all'Adriatico, attraverso il Sud. Dopo Napoli si visitano i Sassi di Matera, i vicoli di Bari Vecchia e il barocco di Lecce."},
+  {"id": 9, "name": "Le vette dell'Appennino", "landmarkIDs": [1051, 1017, 1052, 1053],
+   "description": "Dal Monte Cimone, la cima più alta dell'Appennino settentrionale, al Pollino, tra Basilicata e Calabria. In mezzo c'è il Gran Sasso, che con il Corno Grande è il punto più alto di tutta la catena."},
+  {"id": 10, "name": "Attraverso la Sicilia", "landmarkIDs": [1028, 1045, 1019, 1031],
+   "description": "Da Palermo a Catania attraversando l'isola. Si segue la valle del Simeto, si gira intorno all'Etna e si scende fino al mare."}
+]
