@@ -450,7 +450,7 @@ class ModelData {
         placesDocument?.setData([field: change], merge: true, completion: Self.logPlacesError)
     }
 
-    private static func logPlacesError(_ error: Error?) {
+    @Sendable private static func logPlacesError(_ error: Error?) {
         if let error {
             print("Preferiti e visitati non sincronizzati: \(error.localizedDescription)")
         }
