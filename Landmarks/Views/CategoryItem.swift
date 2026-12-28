@@ -33,5 +33,7 @@ struct CategoryItem: View {
 
 
 #Preview {
-    CategoryItem(landmark: ModelData().landmarks[0])
+    if let landmark = ModelData().landmarks.first {
+        CategoryItem(landmark: landmark)
+    }
 }

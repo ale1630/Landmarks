@@ -2,7 +2,6 @@
     {
         "name": "Milano",
         "category": "Città",
-        "city": "Milano",
         "state": "Lombardia",
         "id": 1001,
         "isFeatured": true,
@@ -27,7 +26,6 @@
     {
         "name": "Roma",
         "category": "Città",
-        "city": "Roma",
         "state": "Lazio",
         "id": 1002,
         "isFeatured": true,
@@ -52,7 +50,6 @@
     {
         "name": "Firenze",
         "category": "Città",
-        "city": "Firenze",
         "state": "Toscana",
         "id": 1003,
         "isFeatured": true,
@@ -77,7 +74,6 @@
     {
         "name": "Venezia",
         "category": "Città",
-        "city": "Venezia",
         "state": "Veneto",
         "id": 1004,
         "isFeatured": false,
@@ -102,7 +98,6 @@
     {
         "name": "Torino",
         "category": "Città",
-        "city": "Torino",
         "state": "Piemonte",
         "id": 1005,
         "isFeatured": false,
@@ -122,7 +117,6 @@
     {
         "name": "Napoli",
         "category": "Città",
-        "city": "Napoli",
         "state": "Campania",
         "id": 1006,
         "isFeatured": false,
@@ -142,7 +136,6 @@
     {
         "name": "Po",
         "category": "Fiumi",
-        "city": "Pian del Re",
         "state": "Piemonte",
         "id": 1007,
         "isFeatured": false,
@@ -162,7 +155,6 @@
     {
         "name": "Adige",
         "category": "Fiumi",
-        "city": "Curon Venosta",
         "state": "Trentino-Alto Adige",
         "id": 1008,
         "isFeatured": false,
@@ -182,7 +174,6 @@
     {
         "name": "Tevere",
         "category": "Fiumi",
-        "city": "Roma",
         "state": "Lazio",
         "id": 1009,
         "isFeatured": false,
@@ -202,7 +193,6 @@
     {
         "name": "Serio",
         "category": "Fiumi",
-        "city": "Bergamo",
         "state": "Lombardia",
         "id": 1010,
         "isFeatured": false,
@@ -222,7 +212,6 @@
     {
         "name": "Arno",
         "category": "Fiumi",
-        "city": "Arezzo",
         "state": "Toscana",
         "id": 1011,
         "isFeatured": false,
@@ -242,7 +231,6 @@
     {
         "name": "Adda",
         "category": "Fiumi",
-        "city": "Val Alpisella",
         "state": "Lombardia",
         "id": 1012,
         "isFeatured": false,
@@ -262,7 +250,6 @@
     {
         "name": "Monte Bianco",
         "category": "Montagne",
-        "city": "",
         "state": "Valle d'Aosta",
         "id": 1013,
         "isFeatured": false,
@@ -282,7 +269,6 @@
     {
         "name": "Cervino",
         "category": "Montagne",
-        "city": "",
         "state": "Valle d'Aosta",
         "id": 1014,
         "isFeatured": false,
@@ -302,7 +288,6 @@
     {
         "name": "Marmolada",
         "category": "Montagne",
-        "city": "",
         "state": "Trentino-Alto Adige",
         "id": 1015,
         "isFeatured": false,
@@ -322,7 +307,6 @@
     {
         "name": "Monte Rosa",
         "category": "Montagne",
-        "city": "",
         "state": "Piemonte",
         "id": 1016,
         "isFeatured": false,
@@ -342,7 +326,6 @@
     {
         "name": "Gran Sasso",
         "category": "Montagne",
-        "city": "L'Aquila",
         "state": "Abruzzo",
         "id": 1017,
         "isFeatured": false,
@@ -362,7 +345,6 @@
     {
         "name": "Vesuvio",
         "category": "Vulcani",
-        "city": "Napoli",
         "state": "Campania",
         "id": 1018,
         "isFeatured": false,
@@ -382,7 +364,6 @@
     {
         "name": "Etna",
         "category": "Vulcani",
-        "city": "Catania",
         "state": "Sicilia",
         "id": 1019,
         "isFeatured": false,
@@ -402,7 +383,6 @@
     {
         "name": "Lago Maggiore",
         "category": "Laghi",
-        "city": "Stresa",
         "state": "Piemonte",
         "id": 1020,
         "isFeatured": false,
@@ -422,7 +402,6 @@
     {
         "name": "Lago di Garda",
         "category": "Laghi",
-        "city": "Peschiera del Garda",
         "state": "Veneto",
         "id": 1021,
         "isFeatured": false,
@@ -442,7 +421,6 @@
     {
         "name": "Lago di Como",
         "category": "Laghi",
-        "city": "Como",
         "state": "Lombardia",
         "id": 1022,
         "isFeatured": false,
@@ -462,7 +440,6 @@
     {
         "name": "Lago d'Iseo",
         "category": "Laghi",
-        "city": "Iseo",
         "state": "Lombardia",
         "id": 1023,
         "isFeatured": false,
@@ -482,7 +459,6 @@
     {
         "name": "Lago di Bolsena",
         "category": "Laghi",
-        "city": "Viterbo",
         "state": "Lazio",
         "id": 1024,
         "isFeatured": false,
@@ -502,7 +478,6 @@
     {
         "name": "Lago Trasimeno",
         "category": "Laghi",
-        "city": "Perugia",
         "state": "Umbria",
         "id": 1025,
         "isFeatured": false,
@@ -522,7 +497,6 @@
     {
         "name": "Bologna",
         "category": "Città",
-        "city": "Bologna",
         "state": "Emilia-Romagna",
         "id": 1026,
         "isFeatured": false,
@@ -542,7 +516,6 @@
     {
         "name": "Genova",
         "category": "Città",
-        "city": "Genova",
         "state": "Liguria",
         "id": 1027,
         "isFeatured": false,
@@ -562,7 +535,6 @@
     {
         "name": "Palermo",
         "category": "Città",
-        "city": "Palermo",
         "state": "Sicilia",
         "id": 1028,
         "isFeatured": false,
@@ -582,7 +554,6 @@
     {
         "name": "Bari",
         "category": "Città",
-        "city": "Bari",
         "state": "Puglia",
         "id": 1029,
         "isFeatured": false,
@@ -602,7 +573,6 @@
     {
         "name": "Verona",
         "category": "Città",
-        "city": "Verona",
         "state": "Veneto",
         "id": 1030,
         "isFeatured": false,
@@ -622,7 +592,6 @@
     {
         "name": "Catania",
         "category": "Città",
-        "city": "Catania",
         "state": "Sicilia",
         "id": 1031,
         "isFeatured": false,
@@ -642,7 +611,6 @@
     {
         "name": "Cagliari",
         "category": "Città",
-        "city": "Cagliari",
         "state": "Sardegna",
         "id": 1032,
         "isFeatured": false,
@@ -662,7 +630,6 @@
     {
         "name": "Trieste",
         "category": "Città",
-        "city": "Trieste",
         "state": "Friuli-Venezia Giulia",
         "id": 1033,
         "isFeatured": false,
@@ -682,7 +649,6 @@
     {
         "name": "Perugia",
         "category": "Città",
-        "city": "Perugia",
         "state": "Umbria",
         "id": 1034,
         "isFeatured": false,
@@ -702,7 +668,6 @@
     {
         "name": "Siena",
         "category": "Città",
-        "city": "Siena",
         "state": "Toscana",
         "id": 1035,
         "isFeatured": false,
@@ -722,7 +687,6 @@
     {
         "name": "Matera",
         "category": "Città",
-        "city": "Matera",
         "state": "Basilicata",
         "id": 1036,
         "isFeatured": false,
@@ -742,7 +706,6 @@
     {
         "name": "Lecce",
         "category": "Città",
-        "city": "Lecce",
         "state": "Puglia",
         "id": 1037,
         "isFeatured": false,
@@ -762,7 +725,6 @@
     {
         "name": "Ticino",
         "category": "Fiumi",
-        "city": "Pavia",
         "state": "Lombardia",
         "id": 1038,
         "isFeatured": false,
@@ -782,7 +744,6 @@
     {
         "name": "Piave",
         "category": "Fiumi",
-        "city": "Belluno",
         "state": "Veneto",
         "id": 1039,
         "isFeatured": false,
@@ -802,7 +763,6 @@
     {
         "name": "Brenta",
         "category": "Fiumi",
-        "city": "Bassano del Grappa",
         "state": "Veneto",
         "id": 1040,
         "isFeatured": false,
@@ -822,7 +782,6 @@
     {
         "name": "Volturno",
         "category": "Fiumi",
-        "city": "Capua",
         "state": "Campania",
         "id": 1041,
         "isFeatured": false,
@@ -842,7 +801,6 @@
     {
         "name": "Ofanto",
         "category": "Fiumi",
-        "city": "Melfi",
         "state": "Basilicata",
         "id": 1042,
         "isFeatured": false,
@@ -862,7 +820,6 @@
     {
         "name": "Dora Baltea",
         "category": "Fiumi",
-        "city": "Aosta",
         "state": "Valle d'Aosta",
         "id": 1043,
         "isFeatured": false,
@@ -882,7 +839,6 @@
     {
         "name": "Tanaro",
         "category": "Fiumi",
-        "city": "Alba",
         "state": "Piemonte",
         "id": 1044,
         "isFeatured": false,
@@ -902,7 +858,6 @@
     {
         "name": "Simeto",
         "category": "Fiumi",
-        "city": "Catania",
         "state": "Sicilia",
         "id": 1045,
         "isFeatured": false,
@@ -922,7 +877,6 @@
     {
         "name": "Gran Paradiso",
         "category": "Montagne",
-        "city": "",
         "state": "Valle d'Aosta",
         "id": 1046,
         "isFeatured": false,
@@ -942,7 +896,6 @@
     {
         "name": "Monviso",
         "category": "Montagne",
-        "city": "",
         "state": "Piemonte",
         "id": 1047,
         "isFeatured": false,
@@ -962,7 +915,6 @@
     {
         "name": "Tre Cime di Lavaredo",
         "category": "Montagne",
-        "city": "",
         "state": "Veneto",
         "id": 1048,
         "isFeatured": false,
@@ -982,7 +934,6 @@
     {
         "name": "Ortles",
         "category": "Montagne",
-        "city": "",
         "state": "Trentino-Alto Adige",
         "id": 1049,
         "isFeatured": false,
@@ -1002,7 +953,6 @@
     {
         "name": "Adamello",
         "category": "Montagne",
-        "city": "",
         "state": "Lombardia",
         "id": 1050,
         "isFeatured": false,
@@ -1022,7 +972,6 @@
     {
         "name": "Monte Cimone",
         "category": "Montagne",
-        "city": "",
         "state": "Emilia-Romagna",
         "id": 1051,
         "isFeatured": false,
@@ -1042,7 +991,6 @@
     {
         "name": "Maiella",
         "category": "Montagne",
-        "city": "",
         "state": "Abruzzo",
         "id": 1052,
         "isFeatured": false,
@@ -1062,7 +1010,6 @@
     {
         "name": "Pollino",
         "category": "Montagne",
-        "city": "",
         "state": "Calabria",
         "id": 1053,
         "isFeatured": false,
@@ -1082,7 +1029,6 @@
     {
         "name": "Stromboli",
         "category": "Vulcani",
-        "city": "Lipari",
         "state": "Sicilia",
         "id": 1054,
         "isFeatured": false,
@@ -1102,7 +1048,6 @@
     {
         "name": "Vulcano",
         "category": "Vulcani",
-        "city": "Lipari",
         "state": "Sicilia",
         "id": 1055,
         "isFeatured": false,
@@ -1122,7 +1067,6 @@
     {
         "name": "Campi Flegrei",
         "category": "Vulcani",
-        "city": "Pozzuoli",
         "state": "Campania",
         "id": 1056,
         "isFeatured": false,
@@ -1142,7 +1086,6 @@
     {
         "name": "Colli Albani",
         "category": "Vulcani",
-        "city": "Rocca di Papa",
         "state": "Lazio",
         "id": 1057,
         "isFeatured": false,
@@ -1162,7 +1105,6 @@
     {
         "name": "Monte Amiata",
         "category": "Vulcani",
-        "city": "Abbadia San Salvatore",
         "state": "Toscana",
         "id": 1058,
         "isFeatured": false,
@@ -1182,7 +1124,6 @@
     {
         "name": "Monte Vulture",
         "category": "Vulcani",
-        "city": "Rionero in Vulture",
         "state": "Basilicata",
         "id": 1059,
         "isFeatured": false,
@@ -1202,7 +1143,6 @@
     {
         "name": "Pantelleria",
         "category": "Vulcani",
-        "city": "Pantelleria",
         "state": "Sicilia",
         "id": 1060,
         "isFeatured": false,
@@ -1222,7 +1162,6 @@
     {
         "name": "Lago d'Orta",
         "category": "Laghi",
-        "city": "Orta San Giulio",
         "state": "Piemonte",
         "id": 1061,
         "isFeatured": false,
@@ -1242,7 +1181,6 @@
     {
         "name": "Lago di Braies",
         "category": "Laghi",
-        "city": "Braies",
         "state": "Trentino-Alto Adige",
         "id": 1062,
         "isFeatured": false,
@@ -1262,7 +1200,6 @@
     {
         "name": "Lago di Bracciano",
         "category": "Laghi",
-        "city": "Bracciano",
         "state": "Lazio",
         "id": 1063,
         "isFeatured": false,
@@ -1282,7 +1219,6 @@
     {
         "name": "Lago di Vico",
         "category": "Laghi",
-        "city": "Caprarola",
         "state": "Lazio",
         "id": 1064,
         "isFeatured": false,
@@ -1302,7 +1238,6 @@
     {
         "name": "Lago di Carezza",
         "category": "Laghi",
-        "city": "Nova Levante",
         "state": "Trentino-Alto Adige",
         "id": 1065,
         "isFeatured": false,
@@ -1322,7 +1257,6 @@
     {
         "name": "Lago di Scanno",
         "category": "Laghi",
-        "city": "Scanno",
         "state": "Abruzzo",
         "id": 1066,
         "isFeatured": false,
@@ -1342,7 +1276,6 @@
     {
         "name": "Lago Omodeo",
         "category": "Laghi",
-        "city": "Ula Tirso",
         "state": "Sardegna",
         "id": 1067,
         "isFeatured": false,

@@ -56,11 +56,7 @@ struct LandmarkRow: View {
 }
 
 #Preview {
-    let landmarks = ModelData().landmarks
-    return LandmarkRow(landmark: landmarks[0])
-}
-
-#Preview {
-    let landmarks = ModelData().landmarks
-    return LandmarkRow(landmark: landmarks[1], isFavorite: true, isVisited: true)
+    if let landmark = ModelData().landmarks.first {
+        LandmarkRow(landmark: landmark, isFavorite: true, isVisited: true)
+    }
 }

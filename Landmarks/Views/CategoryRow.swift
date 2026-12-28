@@ -42,9 +42,14 @@ struct CategoryRow: View {
 }
 
 #Preview {
-    let landmarks = ModelData().landmarks
-    return CategoryRow(
-        categoryName: landmarks[0].category.rawValue,
-        items: Array(landmarks.prefix(4))
-    )
+    let modelData = ModelData()
+    if let landmark = modelData.landmarks.first {
+        NavigationStack {
+            CategoryRow(
+                categoryName: landmark.category.rawValue,
+                items: Array(modelData.landmarks.prefix(4))
+            )
+        }
+        .environment(modelData)
+    }
 }

@@ -22,7 +22,6 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANDMARKS = ROOT / "Landmarks/Resources/landmarkData.json"
 ITINERARIES = ROOT / "scripts/itineraryData.json"
-IGNORED = {"city"}  # presente nel JSON ma non usato dall'app
 
 
 def to_firestore(value):
@@ -108,9 +107,8 @@ def main():
         writes = []
         for item in items:
             key = str(item["id"])
-            wanted = {k: v for k, v in item.items() if k not in IGNORED}
             current = existing.get(key)
-            changed = [k for k, v in wanted.items() if current is None or current.get(k) != v]
+            changed = [k for k, v in item.items() if current is None or current.get(k) != v]
             if not changed:
                 continue
             if current is None:
@@ -118,11 +116,11 @@ def main():
             else:
                 print(f"~ {key} {item['name']}")
                 for k in changed:
-                    print(f"    {k}: {str(current.get(k))[:60]!r} -> {str(wanted[k])[:60]!r}")
+                    print(f"    {k}: {str(current.get(k))[:60]!r} -> {str(item[k])[:60]!r}")
             writes.append({
                 "update": {
                     "name": f"{database}/documents/{collection}/{key}",
-                    "fields": {k: to_firestore(wanted[k]) for k in changed},
+                    "fields": {k: to_firestore(item[k]) for k in changed},
                 },
                 "updateMask": {"fieldPaths": changed},
             })

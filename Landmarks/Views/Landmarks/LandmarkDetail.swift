@@ -204,6 +204,8 @@ private struct PhotoCreditLink: View {
 
 #Preview {
     let modelData = ModelData()
-    return LandmarkDetail(landmark: modelData.landmarks[0])
-        .environment(modelData)
+    if let landmark = modelData.landmarks.first {
+        LandmarkDetail(landmark: landmark)
+            .environment(modelData)
+    }
 }

@@ -14,7 +14,7 @@ struct FavoriteButton: View {
         Button {
             isSet.toggle()
         } label: {
-            Label("Toggle Favorite", systemImage: isSet ? "star.fill" : "star")
+            Label(isSet ? "Togli dai preferiti" : "Aggiungi ai preferiti", systemImage: isSet ? "star.fill" : "star")
                 .labelStyle(.iconOnly)
                 .foregroundStyle(isSet ? Color.accentColor : Color.inkMuted)
         }

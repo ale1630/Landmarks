@@ -20,7 +20,6 @@
 		71967C452F8ACF2D00B2150E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C442F8ACF2D00B2150E /* FirebaseCore */; };
 		71967C472F8ACF2D00B2150E /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 71967C462F8ACF2D00B2150E /* FirebaseFirestore */; };
 		7150678530595C100015F023 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7150678630595C110015F023 /* FirebaseAuth */; };
-		71C6008E2BA4832100D49519 /* Hike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6008D2BA4832100D49519 /* Hike.swift */; };
 		71C6009A2BA49FEF00D49519 /* CategoryHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600992BA49FEF00D49519 /* CategoryHome.swift */; };
 		71C6009C2BA4A4D100D49519 /* CategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009B2BA4A4D100D49519 /* CategoryRow.swift */; };
 		A7D4E14022EF0000100C0DE0 /* ItineraryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E14012EF0000100C0DE0 /* ItineraryRow.swift */; };
@@ -46,7 +45,6 @@
 		C20D780124B6846F002E7AEA /* LandmarkRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D780024B6846F002E7AEA /* LandmarkRow.swift */; };
 		C20D780324B684BD002E7AEA /* Landmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D780224B684BD002E7AEA /* Landmark.swift */; };
 		C20D780524B684EC002E7AEA /* ModelData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D780424B684EC002E7AEA /* ModelData.swift */; };
-		C20D780724B685AC002E7AEA /* landmarkData.json in Resources */ = {isa = PBXBuildFile; fileRef = C20D780624B685AC002E7AEA /* landmarkData.json */; };
 		C20D780B24B68B4D002E7AEA /* LandmarkList.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20D780A24B68B4D002E7AEA /* LandmarkList.swift */; };
 		A7D4E1022EF0000100C0DE01 /* LandmarkMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E1012EF0000100C0DE01 /* LandmarkMap.swift */; };
 		C2C583BD24DB807000DD0019 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C583BC24DB807000DD0019 /* ContentView.swift */; };
@@ -77,7 +75,6 @@
 		718084682BA4491700EC3C9F /* BadgeSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeSymbol.swift; sourceTree = "<group>"; };
 		7180846A2BA457E600EC3C9F /* RotateBadgeSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotateBadgeSymbol.swift; sourceTree = "<group>"; };
 		7180846C2BA459FC00EC3C9F /* Badge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Badge.swift; sourceTree = "<group>"; };
-		71C6008D2BA4832100D49519 /* Hike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hike.swift; sourceTree = "<group>"; };
 		71C600992BA49FEF00D49519 /* CategoryHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryHome.swift; sourceTree = "<group>"; };
 		71C6009B2BA4A4D100D49519 /* CategoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRow.swift; sourceTree = "<group>"; };
 		A7D4E14012EF0000100C0DE0 /* ItineraryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItineraryRow.swift; sourceTree = "<group>"; };
@@ -92,8 +89,6 @@
 		71C600AC2BA4D24200D49519 /* FeatureCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureCard.swift; sourceTree = "<group>"; };
 		71C600AE2BA4D28100D49519 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
 		71C600B02BA4D43F00D49519 /* PageControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageControl.swift; sourceTree = "<group>"; };
-		71E9ABE42C4106E50058E497 /* libsqlite3.0.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.0.tbd; path = usr/lib/libsqlite3.0.tbd; sourceTree = SDKROOT; };
-		71E9ABE52C4106E50058E497 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		C20D77ED24B665D7002E7AEA /* LandmarksApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarksApp.swift; sourceTree = "<group>"; };
 		7150678330595C0E0015F023 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C20D77EF24B665D7002E7AEA /* LandmarkDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarkDetail.swift; sourceTree = "<group>"; };
@@ -169,15 +164,6 @@
 			path = PageView;
 			sourceTree = "<group>";
 		};
-		71E9ABE32C4106E50058E497 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				71E9ABE42C4106E50058E497 /* libsqlite3.0.tbd */,
-				71E9ABE52C4106E50058E497 /* libsqlite3.tbd */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		C20D77E124B665D7002E7AEA = {
 			isa = PBXGroup;
 			children = (
@@ -185,7 +171,6 @@
 				C20D77EC24B665D7002E7AEA /* Landmarks */,
 				718084632BA4353400EC3C9F /* Landmarks.app */,
 				710469542DCE0F36006C5754 /* LandmarksUITests */,
-				71E9ABE32C4106E50058E497 /* Frameworks */,
 				710469532DCE0F36006C5754 /* LandmarksUITests.xctest */,
 				717ED42F2F8AC9FA00347A45 /* GoogleService-Info.plist */,
 			);
@@ -219,7 +204,6 @@
 			children = (
 				C20D780424B684EC002E7AEA /* ModelData.swift */,
 				C20D780224B684BD002E7AEA /* Landmark.swift */,
-				71C6008D2BA4832100D49519 /* Hike.swift */,
 				71C6009F2BA4CD6900D49519 /* Profile.swift */,
 				A7D4E13012EF0000100C0DE0 /* Itinerary.swift */,
 				7150677F30595C0A0015F023 /* LandmarkCache.swift */,
@@ -383,7 +367,6 @@
 				C20D77F524B665D8002E7AEA /* Preview Assets.xcassets in Resources */,
 				717ED4302F8AC9FB00347A45 /* GoogleService-Info.plist in Resources */,
 				C20D77F224B665D8002E7AEA /* Assets.xcassets in Resources */,
-				C20D780724B685AC002E7AEA /* landmarkData.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -419,7 +402,6 @@
 				C20D780B24B68B4D002E7AEA /* LandmarkList.swift in Sources */,
 				A7D4E1022EF0000100C0DE01 /* LandmarkMap.swift in Sources */,
 				71C600A42BA4CE5A00D49519 /* ProfileSummary.swift in Sources */,
-				71C6008E2BA4832100D49519 /* Hike.swift in Sources */,
 				7150678030595C0B0015F023 /* LandmarkCache.swift in Sources */,
 				7150678230595C0D0015F023 /* ProfileCache.swift in Sources */,
 				A7D4E11022EF0000100C0DE0 /* LocationProvider.swift in Sources */,
