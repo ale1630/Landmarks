@@ -33,15 +33,6 @@ struct LandmarkList: View {
         horizontalSizeClass == .regular && landmark.id == selectedID
     }
     
-    private var locationMessage: String? {
-        switch locationProvider.status {
-        case .idle: nil
-        case .searching: "Cerco la tua posizione…"
-        case .denied: "Per vedere le distanze consenti la posizione in Impostazioni > Privacy e sicurezza > Localizzazione."
-        case .failed: "Posizione non disponibile. Riprova tra poco."
-        }
-    }
-
     var filteredLandmarks: [Landmark] {
         modelData.landmarks.filter { landmark in
             (!showFavoritesOnly || modelData.isFavorite(landmark))
@@ -88,7 +79,7 @@ struct LandmarkList: View {
                 .foregroundStyle(.ink)
                 .listRowBackground(Color.paper)
 
-                if order == .distance, let locationMessage {
+                if order == .distance, let locationMessage = locationProvider.message {
                     Text(locationMessage)
                         .font(.caption)
                         .foregroundStyle(.inkMuted)
