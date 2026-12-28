@@ -27,7 +27,6 @@
 		71C600A02BA4CD6900D49519 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C6009F2BA4CD6900D49519 /* Profile.swift */; };
 		A7D4E13022EF0000100C0DE0 /* Itinerary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E13012EF0000100C0DE0 /* Itinerary.swift */; };
 		71C600A22BA4CE3000D49519 /* ProfileHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A12BA4CE3000D49519 /* ProfileHost.swift */; };
-		A7D4E12022EF0000100C0DE0 /* AccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4E12012EF0000100C0DE0 /* AccountSection.swift */; };
 		71C600A42BA4CE5A00D49519 /* ProfileSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */; };
 		71C600A82BA4D03000D49519 /* ProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600A72BA4D03000D49519 /* ProfileEditor.swift */; };
 		71C600AB2BA4D16B00D49519 /* PageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C600AA2BA4D16B00D49519 /* PageViewController.swift */; };
@@ -82,7 +81,6 @@
 		71C6009F2BA4CD6900D49519 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
 		A7D4E13012EF0000100C0DE0 /* Itinerary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Itinerary.swift; sourceTree = "<group>"; };
 		71C600A12BA4CE3000D49519 /* ProfileHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHost.swift; sourceTree = "<group>"; };
-		A7D4E12012EF0000100C0DE0 /* AccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSection.swift; sourceTree = "<group>"; };
 		71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSummary.swift; sourceTree = "<group>"; };
 		71C600A72BA4D03000D49519 /* ProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditor.swift; sourceTree = "<group>"; };
 		71C600AA2BA4D16B00D49519 /* PageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageViewController.swift; sourceTree = "<group>"; };
@@ -255,7 +253,6 @@
 				C2C583BE24DB80C300DD0019 /* Helpers */,
 				7180846E2BA45F1000EC3C9F /* Badges */,
 				71C600A12BA4CE3000D49519 /* ProfileHost.swift */,
-				A7D4E12012EF0000100C0DE0 /* AccountSection.swift */,
 				71C600A32BA4CE5A00D49519 /* ProfileSummary.swift */,
 				71C600A72BA4D03000D49519 /* ProfileEditor.swift */,
 			);
@@ -406,7 +403,6 @@
 				7150678230595C0D0015F023 /* ProfileCache.swift in Sources */,
 				A7D4E11022EF0000100C0DE0 /* LocationProvider.swift in Sources */,
 				71C600A22BA4CE3000D49519 /* ProfileHost.swift in Sources */,
-				A7D4E12022EF0000100C0DE0 /* AccountSection.swift in Sources */,
 				718084652BA4376200EC3C9F /* HexagonParameters.swift in Sources */,
 				718084692BA4491700EC3C9F /* BadgeSymbol.swift in Sources */,
 				71C600AF2BA4D28100D49519 /* PageView.swift in Sources */,

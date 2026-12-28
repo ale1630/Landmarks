@@ -21,7 +21,6 @@ struct ProfileSummary: View {
                     .font(.atlas(28))
                     .foregroundStyle(.ink)
 
-                Text("Notifiche: \(profile.prefersNotifications ? "On": "Off" )")
                 Text("Foto Stagionale: \(profile.seasonalPhoto.rawValue)")
 
                 if let birthDate = profile.goalDate {
@@ -39,8 +38,6 @@ struct ProfileSummary: View {
             }
 
             EarnedBadges()
-
-            AccountSection()
         }
     }
 }
