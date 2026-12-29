@@ -19,7 +19,6 @@ struct HikeBadge: View {
                 .frame(width: 100, height: 100)
             Text(name)
                 .font(.caption)
-                .accessibilityLabel("Badge for \(name).")
         }
     }
 }

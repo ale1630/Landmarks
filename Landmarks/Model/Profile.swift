@@ -10,7 +10,6 @@ import Foundation
 
 struct Profile: Codable {
     var username: String
-    var prefersNotifications = true
     var seasonalPhoto = Season.winter
     /// Data di nascita; `nil` finché l'utente non la imposta.
     var goalDate: Date?

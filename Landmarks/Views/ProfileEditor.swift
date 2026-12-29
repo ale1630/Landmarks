@@ -32,13 +32,6 @@ struct ProfileEditor: View {
             }
             .listRowBackground(Color.paper)
 
-            Toggle(isOn: $profile.prefersNotifications) {
-                Text("Abilita Notifiche")
-                    .foregroundStyle(.ink)
-            }
-            .tint(.accentColor)
-            .listRowBackground(Color.paper)
-
             Picker("Foto Stagionale", selection: $profile.seasonalPhoto) {
                 ForEach(Profile.Season.allCases) { season in
                     Text(season.rawValue).tag(season)

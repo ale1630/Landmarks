@@ -59,6 +59,8 @@ struct PlateCaption: View {
 
 
 #Preview {
-    FeatureCard(landmark: ModelData().features[0])
-        .aspectRatio(3 / 2, contentMode: .fit)
+    if let landmark = ModelData().features.first {
+        FeatureCard(landmark: landmark)
+            .aspectRatio(3 / 2, contentMode: .fit)
+    }
 }
