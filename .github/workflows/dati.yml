@@ -1,0 +1,51 @@
+name: Dati e regole
+
+# Controlla i JSON e le foto, poi prova regole e script di caricamento su un
+# Firestore locale: il database vero non viene mai toccato.
+on:
+  push:
+    paths:
+      - "Landmarks/Resources/**"
+      - "Landmarks/Assets.xcassets/**"
+      - "scripts/**"
+      - "tests/**"
+      - "firestore.rules"
+      - "firebase.json"
+      - ".github/workflows/dati.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dati-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    name: Luoghi, itinerari e foto
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check_data.py
+
+  firestore:
+    name: Regole e caricamento
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+        working-directory: tests
+      - run: npm test
+        working-directory: tests
