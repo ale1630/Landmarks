@@ -1,0 +1,58 @@
+name: App iOS
+
+# Compila l'app e i test. Non li avvia: aprendosi, l'app creerebbe ogni volta
+# un utente anonimo nel progetto Firebase vero.
+on:
+  push:
+    paths:
+      - "Landmarks/**"
+      - "LandmarksUITests/**"
+      - "Landmarks.xcodeproj/**"
+      - "Prova1.xctestplan"
+      - "GoogleService-Info.plist"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compilazione
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Versione di Xcode
+        run: xcodebuild -version
+
+      - name: Pacchetti Swift (Firebase)
+        uses: actions/cache@v6
+        with:
+          path: build/packages
+          key: spm-${{ runner.os }}-${{ hashFiles('Landmarks.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+
+      - name: Compila app e test
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project Landmarks.xcodeproj \
+            -scheme Landmarks \
+            -destination "generic/platform=iOS Simulator" \
+            -clonedSourcePackagesDirPath build/packages \
+            -derivedDataPath build/derived \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            | tee build.log | grep -E "error:|\*\* " || { tail -n 60 build.log; exit 1; }
+
+      - name: Avvisi nel codice dell'app
+        if: always()
+        run: |
+          grep -E "Landmarks/Landmarks/.*warning:" build.log | sed "s|$PWD/||" | sort -u > warnings.txt || true
+          { echo "### Avvisi: $(wc -l < warnings.txt | tr -d ' ')"; echo '```'; cat warnings.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
